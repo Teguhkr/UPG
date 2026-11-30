@@ -1,7 +1,11 @@
 nav.layout-navbar {
+  position: fixed;
+  z-index: 1030;
   backdrop-filter: unset;
   background-color: transparent;
   block-size: auto;
+  inset-block-start: 0;
+  inset-inline: 0;
   &::before {
     position: absolute;
     display: block;
@@ -14,15 +18,57 @@ nav.layout-navbar {
 
   .navbar {
     &.landing-navbar {
-      --#{$prefix}front-navbar-bg: rgba(var(--#{$prefix}paper-bg-rgb), .38);
-      --#{$prefix}front-navbar-border-color: rgba(var(--#{$prefix}paper-bg-rgb), .68);
-      border: 2px solid var(--#{$prefix}front-navbar-border-color);
+      --#{$prefix}front-navbar-bg: rgba(255, 255, 255, 0.96);
+      --#{$prefix}front-navbar-border-color: rgba(11, 122, 148, 0.16);
+      border: 1px solid var(--#{$prefix}front-navbar-border-color);
       background-color: var(--#{$prefix}front-navbar-bg);
+      box-shadow: 0 8px 24px rgba(5, 58, 92, 0.06);
       margin-block-start: 1rem;
-      padding-block: .614rem;
+      padding-block: .55rem;
       transform: unset;
       transition: $btn-transition;
-      @include border-radius($border-radius);
+      @include border-radius(1rem);
+
+      @include media-breakpoint-up(lg) {
+        --#{$prefix}front-navbar-bg: rgba(255, 255, 255, 0.92);
+        backdrop-filter: saturate(140%) blur(12px);
+        @include border-radius(999px);
+      }
+
+      [data-bs-theme='dark'] & {
+        --#{$prefix}front-navbar-bg: rgba(11, 29, 44, 0.96);
+        --#{$prefix}front-navbar-border-color: rgba(103, 212, 236, 0.18);
+        box-shadow: 0 10px 28px rgba(0, 10, 20, 0.35);
+
+        @include media-breakpoint-up(lg) {
+          --#{$prefix}front-navbar-bg: rgba(11, 29, 44, 0.88);
+        }
+      }
+
+      .upg-nav-search {
+        background-color: var(--upg-seafoam, #f2f9fb);
+        border: 1px solid #d3e9f1;
+        border-radius: 999px;
+        overflow: hidden;
+
+        .form-control {
+          background-color: transparent;
+          border: 0;
+          box-shadow: none;
+          font-size: 0.8125rem;
+          padding-inline-start: 0.875rem;
+        }
+
+        .btn {
+          border: 0;
+          color: var(--upg-muted, #526f82);
+          padding-inline: 0.65rem;
+        }
+
+        [data-bs-theme='dark'] & {
+          border-color: #20425b;
+        }
+      }
 
       .navbar-nav {
         .nav-link {
@@ -122,7 +168,8 @@ nav.layout-navbar {
           z-index: 9998;
           display: none;
           background-color: rgba(var(--#{$prefix}black-rgb), .78);
-          block-size: 100%;
+          block-size: 100vh;
+          block-size: 100dvh;
           inline-size: 100%;
           inset-block-start: 0;
           inset-inline-start: 0;
@@ -133,8 +180,9 @@ nav.layout-navbar {
           position: fixed;
           z-index: 9999;
           display: block;
-          padding: 1rem;
-          block-size: 100%;
+          padding: 1.25rem 1rem;
+          block-size: 100vh;
+          block-size: 100dvh;
           inline-size: 80%;
           inset-block-start: 0;
           inset-inline-start: -100%;
@@ -170,7 +218,7 @@ nav.layout-navbar {
           }
 
           .app-brand-text {
-            max-inline-size: 5rem;
+            max-inline-size: 6.5rem;
             overflow: hidden;
             font-size: 1rem;
             text-overflow: ellipsis;
@@ -189,8 +237,9 @@ nav.layout-navbar {
         }
 
         .btn-primary.btn-sm,
+        .upg-btn-gol.btn-sm,
         .btn-label-secondary.btn-sm {
-          padding-inline: .375rem !important;
+          padding-inline: .45rem !important;
         }
       }
     }

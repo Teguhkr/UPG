@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function () {
       chart: { type: 'bar', height: 290, toolbar: { show: false } },
       series: [{ name: 'Jumlah Artikel', data: data.map(i => i.count) }],
       xaxis: { categories: data.map(i => i.name) },
-      colors: ['#d92b2b'],
+      colors: ['#0272bd'],
       plotOptions: { bar: { borderRadius: 6, columnWidth: '45%' } },
       dataLabels: { enabled: true }
     }).render();

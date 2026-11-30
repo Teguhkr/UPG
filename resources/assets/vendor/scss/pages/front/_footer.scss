@@ -32,44 +32,60 @@
 }
 
 .landing-footer {
-  --#{$prefix}footer-text: var(--#{$prefix}white);
-  --#{$prefix}footer-bottom-text: #b3262d;
-  --#{$prefix}footer-bottom-bg: #fff;
-  --#{$prefix}footer-top-bg: #b3262d;
+  --#{$prefix}footer-text: #e8f9ff;
+  --#{$prefix}footer-title-color: #a5f3fc;
+  --#{$prefix}footer-bottom-text: #a8d4e6;
+  --#{$prefix}footer-bottom-bg: #03253c;
+  --#{$prefix}footer-top-bg: #053a5c;
   background-color: var(--#{$prefix}footer-top-bg);
   .footer-link,
   .footer-text {
     color: var(--#{$prefix}footer-text);
-    opacity: 0.78;
+    opacity: 0.88;
   }
   .footer-title {
-    color: var(--#{$prefix}footer-text);
-    opacity: 0.92;
+    color: var(--#{$prefix}footer-title-color);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    opacity: 1;
+    text-transform: uppercase;
+  }
+  .footer-link-gol {
+    color: #fecaca !important;
+    font-weight: 600;
+    opacity: 1;
   }
   .footer-bottom-text {
     color: var(--#{$prefix}footer-bottom-text);
   }
   .footer-bottom {
     background-color: var(--#{$prefix}footer-bottom-bg);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 
     .footer-social-link {
       color: var(--#{$prefix}footer-bottom-text);
+      transition: $btn-transition;
+
+      &:hover {
+        color: #ffffff;
+      }
     }
   }
   .footer-link {
     transition: $btn-transition;
 
     &:hover {
+      color: #ffffff;
       opacity: 1;
     }
   }
 
   .footer-top {
-    background-color: var(--#{$prefix}footer-top-bg) !important;
-    padding-block: 3.6875rem 2.4375rem;
-    @include border-top-radius($section-radius);
+    background: linear-gradient(145deg, #053a5c 0%, #044d73 55%, #066b8a 100%) !important;
+    padding-block: 3.25rem 2.5rem;
     @include media-breakpoint-down(md) {
-      padding-block: 3rem;
+      padding-block: 2.5rem;
       padding-inline: 0;
     }
 
@@ -109,10 +125,29 @@
   }
 }
 
+.upg-fab-btn {
+  background-color: var(--upg-teal, #0b7a94);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+
+  &:hover,
+  &:focus-visible,
+  &.show {
+    background-color: var(--upg-teal-hover, #08647a);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+}
+
 [data-bs-theme='dark'] {
   .landing-footer {
-    --#{$prefix}footer-bottom-text: #f7e9eb;
-    --#{$prefix}footer-bottom-bg: #241317;
-    --#{$prefix}footer-top-bg: #3a171d;
+    --#{$prefix}footer-title-color: #7dd3fc;
+    --#{$prefix}footer-bottom-text: #9bc4d8;
+    --#{$prefix}footer-bottom-bg: #021624;
+    --#{$prefix}footer-top-bg: #04253b;
+
+    .footer-top {
+      background: linear-gradient(145deg, #04253b 0%, #053450 58%, #074662 100%) !important;
+    }
   }
 }

@@ -1,3 +1,46 @@
+:root,
+[data-bs-theme='light'] {
+  color-scheme: light;
+  --upg-blue: #0272bd;
+  --upg-blue-hover: #025fa0;
+  --upg-teal: #0b7a94;
+  --upg-teal-hover: #08647a;
+  --upg-teal-text: #086a82;
+  --upg-red: #c2272c;
+  --upg-red-hover: #a61e23;
+  --upg-ink: #092438;
+  --upg-black: #000000;
+  --upg-muted: #4a6478;
+  --upg-seafoam: #f2f9fb;
+  --upg-seafoam-alt: #f4fafc;
+  --upg-seafoam-border: #dfeff5;
+  --upg-card-border: #d4eaf2;
+  --upg-wave-fill: #ffffff;
+  --upg-footer-wave-solid: #053a5c;
+  --upg-footer-wave-tint: #0b7a94;
+}
+
+[data-bs-theme='dark'] {
+  color-scheme: dark;
+  --upg-blue: #38a3e8;
+  --upg-blue-hover: #5bb6f0;
+  --upg-teal: #1d9cb8;
+  --upg-teal-hover: #2eb4d1;
+  --upg-teal-text: #67d4ec;
+  --upg-red: #dc3a40;
+  --upg-red-hover: #c2272c;
+  --upg-ink: #edf6fc;
+  --upg-black: #f8fafc;
+  --upg-muted: #9eb9cb;
+  --upg-seafoam: #112434;
+  --upg-seafoam-alt: #0d1d2b;
+  --upg-seafoam-border: #1e3b52;
+  --upg-card-border: #203e56;
+  --upg-wave-fill: var(--bs-paper-bg, #2f3349);
+  --upg-footer-wave-solid: #04253b;
+  --upg-footer-wave-tint: #1d9cb8;
+}
+
 .upg-prose img {
   max-width: 100%;
   height: auto;
@@ -18,12 +61,18 @@
 
 @keyframes upgPulse {
   0% { transform: scale(1); }
-  50% { transform: scale(1.04); }
+  50% { transform: scale(1.03); }
   100% { transform: scale(1); }
 }
 
 .upg-gol-pulse {
-  animation: upgPulse 2s ease-in-out infinite;
+  animation: upgPulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upg-gol-pulse {
+    animation: none;
+  }
 }
 
 .hero-tagline {
@@ -33,3 +82,218 @@
   white-space: normal;
 }
 
+/* UPG KKP Brand Lettering (U=Biru, P=Hitam, G=Merah) */
+.upg-brand-u {
+  color: var(--upg-blue);
+}
+
+.upg-brand-p {
+  color: var(--upg-black);
+}
+
+.upg-brand-g {
+  color: var(--upg-red);
+}
+
+.upg-brand-kkp {
+  color: var(--upg-ink);
+}
+
+.upg-brand-sub {
+  font-size: 0.65rem;
+  line-height: 1.1;
+  color: var(--upg-muted);
+  font-weight: 500;
+}
+
+/* Editorial Eyebrow (replaces cluttered pill badges) */
+.upg-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--upg-teal-text);
+  margin-bottom: 0.65rem;
+}
+
+/* Option 4: Semantic Action Buttons */
+.upg-btn-gol {
+  background-color: var(--upg-red);
+  border-color: var(--upg-red);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(194, 39, 44, 0.22);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.upg-btn-gol:hover,
+.upg-btn-gol:focus-visible {
+  background-color: var(--upg-red-hover);
+  border-color: var(--upg-red-hover);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(194, 39, 44, 0.30);
+}
+
+.upg-btn-teal-outline {
+  background-color: var(--bs-paper-bg, #ffffff);
+  border: 1.5px solid #96ccdb;
+  color: var(--upg-teal-text);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.upg-btn-teal-outline:hover,
+.upg-btn-teal-outline:focus-visible {
+  background-color: var(--upg-seafoam);
+  border-color: var(--upg-teal);
+  color: var(--upg-teal-text);
+}
+
+[data-bs-theme='dark'] .upg-btn-teal-outline {
+  background-color: rgba(17, 36, 52, 0.75);
+  border-color: rgba(103, 212, 236, 0.36);
+}
+
+.upg-btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--upg-ink);
+}
+
+.upg-btn-ghost:hover,
+.upg-btn-ghost:focus-visible {
+  background-color: rgba(2, 114, 189, 0.08);
+  color: var(--upg-blue);
+}
+
+/* Option 4: Hero GOL Card */
+.upg-gol-card {
+  background-color: var(--bs-paper-bg, #ffffff);
+  border: 1px solid var(--upg-card-border);
+  border-radius: 1.375rem;
+  box-shadow: 0 20px 46px rgba(4, 78, 108, 0.11);
+}
+
+.upg-gol-card-title {
+  color: var(--upg-ink);
+}
+
+.upg-gol-stats {
+  background-color: var(--upg-seafoam);
+  border: 1px solid var(--upg-seafoam-border);
+  border-radius: 0.75rem;
+  padding: 0.875rem 0.5rem;
+}
+
+.upg-gol-stats-value {
+  color: var(--upg-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.upg-gol-stats-divider {
+  border-inline: 1px solid var(--upg-seafoam-border);
+}
+
+/* Option 4: Soft Seafoam Pillar Cards & Sections */
+.upg-pillar-card {
+  background-color: var(--upg-seafoam);
+  border: 1px solid var(--upg-seafoam-border);
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.upg-pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(2, 114, 189, 0.32);
+  box-shadow: 0 12px 26px rgba(5, 58, 92, 0.08);
+}
+
+.upg-pillar-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.7rem;
+  background-color: var(--bs-paper-bg, #ffffff);
+  color: var(--upg-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(2, 114, 189, 0.09);
+}
+
+.upg-pillar-icon--alert {
+  color: var(--upg-red);
+}
+
+.upg-section-seafoam {
+  background-color: var(--upg-seafoam-alt);
+}
+
+.upg-news-card {
+  border: 1px solid var(--upg-seafoam-border);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.upg-news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(5, 58, 92, 0.09);
+}
+
+.upg-featured-tag {
+  color: var(--upg-red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.upg-heading-ink {
+  color: var(--upg-ink);
+}
+
+/* Organic Ocean Wave Dividers */
+.upg-hero-wave {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.upg-hero-wave svg {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(44px, 5vw, 76px);
+}
+
+.upg-footer-wave {
+  background-color: transparent;
+  line-height: 0;
+  margin-block-end: -1px;
+  pointer-events: none;
+}
+
+.upg-footer-wave svg {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(36px, 4vw, 56px);
+}
+
+/* Forced Colors Mode Accessibility Fallback */
+@media (forced-colors: active) {
+  .upg-gol-card,
+  .upg-pillar-card,
+  .upg-news-card,
+  .upg-gol-stats,
+  .upg-btn-gol,
+  .upg-btn-teal-outline {
+    border: 1px solid CanvasText;
+  }
+
+  .upg-hero-wave,
+  .upg-footer-wave {
+    display: none;
+  }
+}
