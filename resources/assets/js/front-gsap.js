@@ -324,7 +324,32 @@ function initContactMascot() {
   }
 }
 
+function initUtilityActions() {
+  // Copy-link button on article detail & static pages
+  document.querySelectorAll('[data-copy-url]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const url = btn.getAttribute('data-copy-url') || window.location.href;
+      const labelEl = btn.querySelector('[data-copy-label]');
+      const original = labelEl ? labelEl.textContent : 'Salin Tautan';
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+        }
+        if (labelEl) labelEl.textContent = 'Tautan Disalin!';
+        setTimeout(() => {
+          if (labelEl) labelEl.textContent = original;
+        }, 2000);
+      } catch (_) {
+        // Fallback silently if clipboard permission unavailable
+      }
+    });
+  });
+}
+
 function initFrontGsap() {
+  initUtilityActions();
+
   if (prefersReducedMotion()) {
     // Still enable non-animated quick-topic chips and character counter when reduced motion is on
     const form = document.querySelector('[data-contact-form]');
