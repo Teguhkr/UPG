@@ -279,9 +279,199 @@
   block-size: clamp(36px, 4vw, 56px);
 }
 
+/* Inner Page Coastal Hero & Contact Mascot Stage */
+.upg-page-hero {
+  background-color: #eaf7fb;
+  background-image:
+    linear-gradient(
+      125deg,
+      rgba(232, 246, 252, 0.94) 0%,
+      rgba(239, 250, 253, 0.86) 55%,
+      rgba(214, 240, 249, 0.48) 100%
+    ),
+    url('/assets/img/backgrounds/kkp.png');
+  background-position: center right;
+  background-repeat: no-repeat;
+  background-size: cover;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block-end: 4.5rem;
+  padding-block-start: 7.5rem;
+}
+
+[data-bs-theme='dark'] .upg-page-hero {
+  background-color: #071b2d;
+  background-image:
+    linear-gradient(
+      125deg,
+      rgba(7, 27, 45, 0.95) 0%,
+      rgba(8, 39, 64, 0.90) 55%,
+      rgba(6, 56, 86, 0.82) 100%
+    ),
+    url('/assets/img/backgrounds/kkp.png');
+}
+
+.upg-contact-panel {
+  background-color: var(--bs-paper-bg, #ffffff);
+  border: 1px solid var(--upg-card-border) !important;
+  border-radius: 1.375rem;
+  box-shadow: 0 18px 42px rgba(4, 78, 108, 0.09);
+}
+
+.upg-mascot-stage {
+  position: relative;
+  background: linear-gradient(155deg, #e7f6fa 0%, #f4fafc 100%);
+  border: 1px solid var(--upg-seafoam-border);
+  border-radius: 1.125rem;
+  padding: 1.15rem 1.15rem 0;
+  overflow: hidden;
+}
+
+[data-bs-theme='dark'] .upg-mascot-stage {
+  background: linear-gradient(155deg, #0d2233 0%, #122d42 100%);
+  border-color: #1e3b52;
+}
+
+.upg-mascot-bubble {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bs-paper-bg, #ffffff);
+  border: 1px solid var(--upg-card-border);
+  border-radius: 0.95rem;
+  color: var(--upg-ink);
+  font-size: 0.82rem;
+  line-height: 1.48;
+  padding: 0.7rem 0.9rem;
+  box-shadow: 0 6px 18px rgba(4, 78, 108, 0.08);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.upg-mascot-bubble::after {
+  content: '';
+  position: absolute;
+  inset-block-end: -7px;
+  inset-inline-start: 2.25rem;
+  width: 12px;
+  height: 12px;
+  background-color: var(--bs-paper-bg, #ffffff);
+  border-inline-end: 1px solid var(--upg-card-border);
+  border-block-end: 1px solid var(--upg-card-border);
+  transform: rotate(45deg);
+}
+
+.upg-mascot-bubble-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--upg-teal);
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+}
+
+.upg-mascot-figure {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.upg-mascot-img {
+  display: block;
+  width: min(240px, 72%);
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(5, 58, 92, 0.10));
+  user-select: none;
+}
+
+.upg-mascot-wave {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  width: 100%;
+  height: 36px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.upg-contact-tile {
+  background-color: var(--upg-seafoam);
+  border: 1px solid var(--upg-seafoam-border);
+  border-radius: 0.9rem;
+  padding: 0.85rem 1rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.upg-contact-tile--link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(2, 114, 189, 0.35);
+  box-shadow: 0 8px 18px rgba(4, 78, 108, 0.08);
+}
+
+.upg-gol-mini {
+  border-top: 1px solid var(--upg-seafoam-border);
+}
+
+.upg-secure-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--upg-seafoam);
+  border: 1px solid var(--upg-seafoam-border);
+  color: var(--upg-teal-text);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+}
+
+.upg-topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background-color: var(--upg-seafoam);
+  border: 1px solid var(--upg-seafoam-border);
+  border-radius: 999px;
+  color: var(--upg-teal-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.32rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.upg-topic-chip:hover,
+.upg-topic-chip.is-active {
+  background-color: var(--upg-blue);
+  border-color: var(--upg-blue);
+  color: #ffffff;
+}
+
+.upg-form-control {
+  border-color: #cfe3ee;
+  border-radius: 0.65rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.upg-form-control:focus {
+  border-color: var(--upg-blue);
+  box-shadow: 0 0 0 0.2rem rgba(2, 114, 189, 0.14);
+}
+
+[data-bs-theme='dark'] .upg-form-control {
+  border-color: #244661;
+}
+
 /* Forced Colors Mode Accessibility Fallback */
 @media (forced-colors: active) {
   .upg-gol-card,
+  .upg-contact-panel,
+  .upg-mascot-stage,
+  .upg-mascot-bubble,
+  .upg-contact-tile,
+  .upg-topic-chip,
   .upg-pillar-card,
   .upg-news-card,
   .upg-gol-stats,
@@ -291,7 +481,8 @@
   }
 
   .upg-hero-wave,
-  .upg-footer-wave {
+  .upg-footer-wave,
+  .upg-mascot-wave {
     display: none;
   }
 }

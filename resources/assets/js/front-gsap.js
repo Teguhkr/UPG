@@ -75,14 +75,15 @@ function initHeroMotion() {
     });
   }
 
-  const heroCard = document.querySelector('[data-motion="hero-card"]');
-  if (heroCard) {
-    gsap.from(heroCard, {
+  const heroCards = document.querySelectorAll('[data-motion="hero-card"]');
+  if (heroCards.length) {
+    gsap.from(heroCards, {
       opacity: 0.9,
       y: 14,
       scale: 0.988,
       duration: 0.46,
       delay: 0.04,
+      stagger: 0.07,
       ease: 'power2.out',
       clearProps: 'transform,opacity'
     });
@@ -212,14 +213,153 @@ function initTactilePress() {
   });
 }
 
+function initContactMascot() {
+  const mascot = document.querySelector('[data-mascot-character]');
+  const bubble = document.querySelector('[data-mascot-bubble]');
+  const bubbleText = document.querySelector('[data-mascot-text]');
+  const form = document.querySelector('[data-contact-form]');
+
+  if (mascot) {
+    const figure = mascot.closest('.upg-mascot-figure') || mascot;
+    // Calm entrance + gentle independent vertical float on wrapper
+    gsap.from(mascot, {
+      y: 16,
+      scale: 0.96,
+      opacity: 0.85,
+      duration: 0.52,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity',
+      onComplete: () => {
+        gsap.to(figure, {
+          y: -5,
+          duration: 2.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }
+    });
+  }
+
+  const updateBubble = text => {
+    if (!bubble || !bubbleText || !text || bubbleText.textContent === text) return;
+    gsap.to(bubble, {
+      opacity: 0.35,
+      y: -3,
+      duration: 0.14,
+      ease: 'power2.in',
+      onComplete: () => {
+        bubbleText.textContent = text;
+        gsap.to(bubble, {
+          opacity: 1,
+          y: 0,
+          duration: 0.24,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        });
+      }
+    });
+    if (mascot) {
+      gsap.fromTo(
+        mascot,
+        { rotation: -2, scale: 1.015 },
+        { rotation: 0, scale: 1, duration: 0.36, ease: 'power2.out', overwrite: 'auto', clearProps: 'transform' }
+      );
+    }
+  };
+
+  if (form) {
+    // Contextual mascot tips on input/textarea focus only (never on hover)
+    form.querySelectorAll('input[data-mascot-tip], textarea[data-mascot-tip], select[data-mascot-tip]').forEach(field => {
+      const tip = field.getAttribute('data-mascot-tip');
+      field.addEventListener('focus', () => updateBubble(tip));
+    });
+
+    // Trigger submit button bubble only on click / submit
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => {
+        if (!form.checkValidity()) {
+          updateBubble('Masih ada kolom wajib (*) yang belum diisi. Lengkapi terlebih dahulu agar konsultasi bisa dikirim.');
+        } else {
+          const submitTip = submitBtn.getAttribute('data-mascot-tip') || 'Mengirim konsultasi Anda... Tim UPG KKP akan segera menelaahnya.';
+          updateBubble(submitTip);
+        }
+      });
+    }
+
+    // Quick-topic chips populate subject with tactile pop
+    const subjectInput = form.querySelector('#subject');
+    const chips = form.querySelectorAll('[data-topic-chip]');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const topic = chip.getAttribute('data-topic-chip') || '';
+        chips.forEach(c => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+
+        if (subjectInput) {
+          subjectInput.value = topic;
+          subjectInput.focus();
+          gsap.fromTo(
+            subjectInput,
+            { scale: 0.99 },
+            { scale: 1, duration: 0.22, ease: 'power2.out', clearProps: 'transform' }
+          );
+        }
+        updateBubble(`Topik "${topic}" dipilih! Silakan jelaskan detail pertanyaan Anda di kolom pesan.`);
+      });
+    });
+
+    // Live character counter on message textarea
+    const messageEl = form.querySelector('#message');
+    const counterEl = form.querySelector('[data-char-count]');
+    if (messageEl && counterEl) {
+      const syncCount = () => {
+        const len = messageEl.value.trim().length;
+        counterEl.textContent = `${len} karakter`;
+      };
+      messageEl.addEventListener('input', syncCount, { passive: true });
+      syncCount();
+    }
+  }
+}
+
 function initFrontGsap() {
-  if (prefersReducedMotion()) return;
+  if (prefersReducedMotion()) {
+    // Still enable non-animated quick-topic chips and character counter when reduced motion is on
+    const form = document.querySelector('[data-contact-form]');
+    if (form) {
+      const subjectInput = form.querySelector('#subject');
+      const chips = form.querySelectorAll('[data-topic-chip]');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+          if (subjectInput) {
+            subjectInput.value = chip.getAttribute('data-topic-chip') || '';
+            subjectInput.focus();
+          }
+        });
+      });
+      const messageEl = form.querySelector('#message');
+      const counterEl = form.querySelector('[data-char-count]');
+      if (messageEl && counterEl) {
+        const syncCount = () => {
+          counterEl.textContent = `${messageEl.value.trim().length} karakter`;
+        };
+        messageEl.addEventListener('input', syncCount, { passive: true });
+        syncCount();
+      }
+    }
+    return;
+  }
 
   initLenis();
   initHeroMotion();
   initStatCounters();
   initScrollReveals();
   initTactilePress();
+  initContactMascot();
 
   // Refresh ScrollTrigger once images/fonts settle
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
