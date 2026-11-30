@@ -40,7 +40,7 @@
       <!-- Menu logo wrapper: End -->
 
       <!-- Menu wrapper: Start -->
-      <div class="collapse navbar-collapse landing-nav-menu" id="navbarSupportedContent">
+      <div class="collapse navbar-collapse landing-nav-menu" id="navbarSupportedContent" data-lenis-prevent>
         <button class="navbar-toggler border-0 text-heading position-absolute end-0 top-0 p-2"
           type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
           aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
