@@ -126,8 +126,8 @@ class Helpers
       $primaryColor = $data['primaryColor'];
     }
 
-    // Check for primary color in cookie
-    if (isset($_COOKIE[$primaryColorCookieName])) {
+    // Check for primary color in cookie only when customizer UI is enabled
+    if (!empty($data['displayCustomizer']) && isset($_COOKIE[$primaryColorCookieName])) {
       $primaryColor = $_COOKIE[$primaryColorCookieName];
     }
 
