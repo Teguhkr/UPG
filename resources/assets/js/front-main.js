@@ -38,13 +38,13 @@ window.isDarkStyle = window.Helpers.isDarkStyle();
   }
 
   // Navbar
-  window.addEventListener('scroll', e => {
+  window.addEventListener('scroll', () => {
     if (window.scrollY > 10) {
       nav.classList.add('navbar-active');
     } else {
       nav.classList.remove('navbar-active');
     }
-  });
+  }, { passive: true });
   window.addEventListener('load', e => {
     if (window.scrollY > 10) {
       nav.classList.add('navbar-active');

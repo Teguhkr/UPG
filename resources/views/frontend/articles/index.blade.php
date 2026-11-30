@@ -48,7 +48,7 @@
           <div class="col-md-6 col-lg-4">
             <div class="card h-100 shadow-sm">
               @if($article->image_url)
-                <img src="{{ $article->image_url }}" class="card-img-top object-fit-cover" alt="{{ $article->title }}" style="height: 200px;" />
+                <img src="{{ $article->thumbnail_url }}" class="card-img-top object-fit-cover" alt="{{ $article->title }}" loading="lazy" decoding="async" style="height: 200px;" />
               @else
                 <div class="bg-label-primary d-flex align-items-center justify-content-center" style="height: 200px;">
                   <i class="icon-base ti tabler-article icon-xl"></i>

@@ -15,7 +15,7 @@
 @endsection
 
 @section('content')
-<div data-bs-spy="scroll" class="scrollspy-example">
+<div>
   <!-- Hero Section -->
   <section id="landingHero" class="section-py landing-hero position-relative">
     <div class="container position-relative" style="z-index: 2;">
@@ -25,10 +25,10 @@
             $heroTitle = $siteSettings['hero_title'] ?? 'Wujudkan Integritas Kementerian Kelautan dan Perikanan Bebas Gratifikasi';
             $heroTitleHighlight = 'Kelautan dan Perikanan';
           @endphp
-          <span class="upg-eyebrow hero-tagline">
+          <span class="upg-eyebrow hero-tagline" data-motion="hero-item">
             {{ $siteSettings['site_tagline'] ?? 'Unit Pengendalian Gratifikasi · KKP RI' }}
           </span>
-          <h1 class="hero-title display-6 fw-extrabold mb-4">
+          <h1 class="hero-title display-6 fw-extrabold mb-4" data-motion="hero-item">
             @if(str_contains($heroTitle, $heroTitleHighlight))
               @php
                 $heroTitleParts = explode($heroTitleHighlight, $heroTitle, 2);
@@ -38,10 +38,10 @@
               {{ $heroTitle }}
             @endif
           </h1>
-          <p class="hero-sub-title h6 fw-normal text-body mb-6" style="line-height: 1.68;">
+          <p class="hero-sub-title h6 fw-normal text-body mb-6" style="line-height: 1.68;" data-motion="hero-item">
             {{ $siteSettings['hero_subtitle'] ?? 'Portal resmi Unit Pengendalian Gratifikasi (UPG) KKP sebagai pusat informasi, edukasi, konsultasi, dan pelaporan gratifikasi terintegrasi dengan GOL KPK RI.' }}
           </p>
-          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start align-items-center gap-3">
+          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start align-items-center gap-3" data-motion="hero-item">
             <a href="{{ route('contact.index') }}"
               class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
               <i class="icon-base ti tabler-send me-2"></i>Konsultasi Gratifikasi
@@ -55,12 +55,12 @@
           </div>
         </div>
         <div class="col-lg-5 text-center">
-          <div class="card upg-gol-card">
+          <div class="card upg-gol-card" data-motion="hero-card">
             <div class="card-body p-6 text-center">
               <span class="upg-eyebrow mb-3">Layanan Pelaporan Resmi</span>
               <a href="{{ $golUrl }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none d-block">
                 <img src="{{ asset('storage/upg-media/tombol/gol-logo.png') }}" alt="GOL KPK"
-                  class="img-fluid mb-3 upg-gol-pulse" style="max-height: 102px;" />
+                  class="img-fluid mb-3" style="max-height: 102px;" />
                 <h4 class="upg-gol-card-title fw-bold mb-2">Lapor Gratifikasi Online</h4>
                 <p class="text-body-secondary small mb-4">Klik di sini untuk melaporkan penerimaan atau penolakan gratifikasi melalui aplikasi resmi GOL KPK RI.</p>
                 <span class="btn upg-btn-gol btn-lg w-100">
@@ -70,15 +70,15 @@
               <div class="upg-gol-stats mt-5">
                 <div class="row g-2 text-center">
                   <div class="col-4">
-                    <div class="fw-bold h5 mb-0 upg-gol-stats-value">{{ number_format($stats['articles']) }}</div>
+                    <div class="fw-bold h5 mb-0 upg-gol-stats-value" data-motion-count="{{ (int) $stats['articles'] }}">{{ number_format($stats['articles']) }}</div>
                     <small class="text-body-secondary">Artikel</small>
                   </div>
                   <div class="col-4 upg-gol-stats-divider">
-                    <div class="fw-bold h5 mb-0 upg-gol-stats-value">{{ number_format($stats['downloads']) }}</div>
+                    <div class="fw-bold h5 mb-0 upg-gol-stats-value" data-motion-count="{{ (int) $stats['downloads'] }}">{{ number_format($stats['downloads']) }}</div>
                     <small class="text-body-secondary">Dokumen</small>
                   </div>
                   <div class="col-4">
-                    <div class="fw-bold h5 mb-0 upg-gol-stats-value">{{ number_format($stats['total_download_hits']) }}</div>
+                    <div class="fw-bold h5 mb-0 upg-gol-stats-value" data-motion-count="{{ (int) $stats['total_download_hits'] }}">{{ number_format($stats['total_download_hits']) }}</div>
                     <small class="text-body-secondary">Unduhan</small>
                   </div>
                 </div>
@@ -102,18 +102,18 @@
   <!-- Mengenal Gratifikasi Quick Pillars -->
   <section class="section-py bg-body">
     <div class="container">
-      <div class="text-center mb-8">
+      <div class="text-center mb-8" data-motion="reveal">
         <span class="upg-eyebrow">Edukasi Integritas</span>
         <h3 class="upg-heading-ink fw-bold mb-2">Mengenal Pengendalian Gratifikasi</h3>
         <p class="text-body-secondary mb-0 mx-auto" style="max-width: 620px;">Pahami dasar hukum, mekanisme pelaporan, serta daftar gratifikasi yang wajib dan tidak wajib dilaporkan.</p>
       </div>
-      <div class="row g-5">
+      <div class="row g-5" data-motion-stagger>
         @foreach($mengenalArticles as $item)
           @php
             $iconClass = $pillarIcons[$loop->index % count($pillarIcons)];
             $isAlertPillar = $loop->index === 3;
           @endphp
-          <div class="col-md-6 col-lg-3">
+          <div class="col-md-6 col-lg-3" data-motion-item>
             <div class="card upg-pillar-card h-100 shadow-none">
               <div class="card-body p-5 d-flex flex-column">
                 <div class="upg-pillar-icon {{ $isAlertPillar ? 'upg-pillar-icon--alert' : '' }} mb-4">
@@ -135,7 +135,7 @@
   <!-- Informasi & Berita Terbaru -->
   <section class="section-py upg-section-seafoam">
     <div class="container">
-      <div class="d-flex flex-wrap justify-content-between align-items-end mb-6 gap-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-6 gap-3" data-motion="reveal">
         <div>
           <span class="upg-eyebrow">Publikasi Terkini</span>
           <h3 class="upg-heading-ink fw-bold mb-1">Informasi &amp; Berita Seputar PPG</h3>
@@ -146,12 +146,12 @@
         </a>
       </div>
 
-      <div class="row g-6">
+      <div class="row g-6" data-motion-stagger>
         @foreach($latestArticles as $article)
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4" data-motion-item>
             <div class="card upg-news-card h-100 shadow-sm">
               @if($article->image_url)
-                <img src="{{ $article->image_url }}" class="card-img-top object-fit-cover" alt="{{ $article->title }}" style="height: 200px;" />
+                <img src="{{ $article->thumbnail_url }}" class="card-img-top object-fit-cover" alt="{{ $article->title }}" loading="lazy" decoding="async" style="height: 200px;" />
               @else
                 <div class="bg-label-primary d-flex align-items-center justify-content-center" style="height: 200px;">
                   <i class="icon-base ti tabler-news icon-xl"></i>
@@ -187,7 +187,7 @@
   <!-- Infografis & Video Highlight -->
   <section id="landingFAQ" class="section-py bg-body">
     <div class="container">
-      <div class="d-flex flex-wrap justify-content-between align-items-end mb-6 gap-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-6 gap-3" data-motion="reveal">
         <div>
           <span class="upg-eyebrow">Galeri Edukasi</span>
           <h3 class="upg-heading-ink fw-bold mb-1">Infografis &amp; Video Pengendalian Gratifikasi</h3>
@@ -198,11 +198,11 @@
         </div>
       </div>
 
-      <div class="row g-5 mb-6">
+      <div class="row g-5 mb-6" data-motion-stagger>
         @foreach($infografis as $info)
-          <div class="col-6 col-md-4 col-lg-2">
+          <div class="col-6 col-md-4 col-lg-2" data-motion-item>
             <a href="{{ route('publikasi.infografis') }}" class="card upg-news-card h-100 shadow-sm text-decoration-none overflow-hidden">
-              <img src="{{ $info->file_url }}" alt="{{ $info->title }}" class="card-img-top object-fit-cover" style="height: 180px;" />
+              <img src="{{ $info->thumbnail_url }}" alt="{{ $info->title }}" class="card-img-top object-fit-cover" loading="lazy" decoding="async" style="height: 180px;" />
               <div class="card-body p-2 text-center">
                 <small class="text-heading fw-medium d-block text-truncate">{{ $info->title }}</small>
               </div>
@@ -211,13 +211,13 @@
         @endforeach
       </div>
 
-      <div class="row g-6">
+      <div class="row g-6" data-motion-stagger>
         @foreach($videos as $video)
-          <div class="col-md-4">
+          <div class="col-md-4" data-motion-item>
             <div class="card upg-news-card h-100 shadow-sm">
               <div class="card-body">
                 @if($video->file_url)
-                  <video class="w-100 rounded mb-3" controls preload="metadata" poster="{{ $video->poster_url }}" style="max-height: 200px; background:#000;">
+                  <video class="w-100 rounded mb-3" controls preload="{{ $video->poster_url ? 'none' : 'metadata' }}" poster="{{ $video->poster_url }}" style="max-height: 200px; background:#000;">
                     <source src="{{ $video->file_url }}" type="video/mp4" />
                   </video>
                 @elseif($video->embed_url)
