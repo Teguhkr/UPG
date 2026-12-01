@@ -6,6 +6,8 @@
 @extends('layouts/layoutMaster')
 
 @section('title', 'Pencarian')
+@section('meta_robots', 'noindex, follow')
+@section('meta_description', 'Pencarian terpadu artikel, peraturan, formulir unduhan, dan FAQ pengendalian gratifikasi di Portal UPG KKP.')
 
 @section('content')
 <!-- Coastal Page Hero -->
@@ -27,6 +29,11 @@
       <form action="{{ route('search') }}" method="GET" class="mb-3" data-motion="hero-item">
         <div class="upg-search-pill py-2">
           <input type="text" name="q" value="{{ $query }}" class="form-control" placeholder="Ketik kata kunci artikel, dokumen unduh, atau FAQ..." />
+          @if(filled($query))
+            <a href="{{ route('search') }}" class="upg-search-clear" title="Reset pencarian" aria-label="Hapus kata kunci pencarian">
+              <i class="icon-base ti tabler-x icon-xs"></i>
+            </a>
+          @endif
           <button class="btn btn-primary rounded-pill px-4" type="submit">
             <i class="icon-base ti tabler-search me-1"></i>Cari
           </button>

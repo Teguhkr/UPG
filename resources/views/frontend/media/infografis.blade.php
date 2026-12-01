@@ -82,7 +82,7 @@
 <!-- Lightbox Modal -->
 <div class="modal fade" id="infografisModal" tabindex="-1" aria-hidden="true" data-lenis-prevent>
   <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content rounded-4 overflow-hidden">
+    <div class="modal-content rounded-4">
       <div class="modal-header border-bottom">
         <h5 class="modal-title upg-heading-ink fw-bold" id="infografisModalTitle">Infografis</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

@@ -288,4 +288,36 @@ class UpgPortalTest extends TestCase
             DB::rollBack();
         }
     }
+
+    public function test_seo_meta_robots_and_open_graph_tags_are_configured_for_production(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<meta name="robots" content="index, follow" />', false)
+            ->assertSee('property="og:image" content="http', false)
+            ->assertSee('id="homeInfografisModal"', false);
+
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex, nofollow" />', false)
+            ->assertSee('Portal Pengelola Resmi');
+
+        $this->get('/cari?q=gratifikasi')
+            ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex, follow" />', false)
+            ->assertSee('upg-search-clear', false);
+
+        $this->get('/unduh?q=gratifikasi')
+            ->assertOk()
+            ->assertSee('upg-search-clear', false);
+    }
+
+    public function test_custom_404_error_page_renders_branded_navigation_and_search(): void
+    {
+        $this->get('/halaman-tidak-ditemukan-' . uniqid())
+            ->assertNotFound()
+            ->assertSee('Halaman Tidak Tersedia')
+            ->assertSee('Kembali ke Beranda')
+            ->assertSee('<meta name="robots" content="noindex, nofollow" />', false);
+    }
 }

@@ -5,6 +5,9 @@
 @extends('layouts/layoutMaster')
 
 @section('title', $category->name)
+@if($category->description)
+  @section('meta_description', \Illuminate\Support\Str::limit(trim(strip_tags($category->description)), 160))
+@endif
 
 @section('content')
 <!-- Coastal Page Hero -->
@@ -32,6 +35,11 @@
         <form method="GET" action="{{ url()->current() }}">
           <div class="upg-search-pill">
             <input type="text" name="q" value="{{ $search }}" class="form-control" placeholder="Cari judul atau ringkasan artikel..." />
+            @if(filled($search))
+              <a href="{{ url()->current() }}" class="upg-search-clear" title="Reset pencarian" aria-label="Hapus kata kunci pencarian">
+                <i class="icon-base ti tabler-x icon-xs"></i>
+              </a>
+            @endif
             <button class="btn btn-primary rounded-pill px-4" type="submit">
               <i class="icon-base ti tabler-search me-1"></i>Cari
             </button>

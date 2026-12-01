@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Fallback untuk hosting tanpa ekstensi PHP "fileinfo":
         // deteksi MIME type berdasarkan ekstensi file, bukan class finfo.
-        if (! class_exists('finfo')) {
+        if (!class_exists('finfo')) {
             Storage::extend('local', function ($app, array $config) {
                 $visibility = PortableVisibilityConverter::fromArray(
                     $config['permissions'] ?? [],
@@ -34,8 +34,8 @@ class AppServiceProvider extends ServiceProvider
                     $visibility,
                     $config['lock'] ?? LOCK_EX,
                     ($config['links'] ?? null) === 'skip'
-                        ? LeagueLocalAdapter::SKIP_LINKS
-                        : LeagueLocalAdapter::DISALLOW_LINKS,
+                    ? LeagueLocalAdapter::SKIP_LINKS
+                    : LeagueLocalAdapter::DISALLOW_LINKS,
                     new ExtensionMimeTypeDetector
                 );
 
@@ -49,17 +49,25 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         View::composer('*', function ($view) {
-            if (Schema::hasTable('site_settings')) {
-                $view->with('siteSettings', SiteSetting::allKeyed());
-            } else {
-                $view->with('siteSettings', []);
+            if (str_starts_with($view->getName(), 'errors.')) {
+                return;
             }
 
-            if (str_starts_with($view->getName(), 'admin.') || str_starts_with($view->getName(), 'layouts.sections.menu')) {
-                $newInquiriesCount = Schema::hasTable('inquiries')
-                    ? Inquiry::where('status', 'baru')->count()
-                    : 0;
-                $view->with('newInquiriesCount', $newInquiriesCount);
+            try {
+                if (Schema::hasTable('site_settings')) {
+                    $view->with('siteSettings', SiteSetting::allKeyed());
+                } else {
+                    $view->with('siteSettings', []);
+                }
+
+                if (str_starts_with($view->getName(), 'admin.') || str_starts_with($view->getName(), 'layouts.sections.menu')) {
+                    $newInquiriesCount = Schema::hasTable('inquiries')
+                        ? Inquiry::where('status', 'baru')->count()
+                        : 0;
+                    $view->with('newInquiriesCount', $newInquiriesCount);
+                }
+            } catch (\Throwable) {
+                $view->with('siteSettings', []);
             }
         });
     }

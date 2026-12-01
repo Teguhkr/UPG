@@ -6,6 +6,7 @@
 @extends('layouts/layoutMaster')
 
 @section('title', $activeCategory ? $activeCategory->name : 'Pusat Unduhan')
+@section('meta_description', 'Unduh formulir pelaporan gratifikasi, peraturan perundang-undangan, buku saku, materi sosialisasi, dan panduan GOL KPK resmi dari UPG KKP.')
 
 @section('content')
 <!-- Coastal Page Hero -->
@@ -34,6 +35,11 @@
         <form method="GET" action="{{ url()->current() }}">
           <div class="upg-search-pill">
             <input type="text" name="q" value="{{ $search }}" class="form-control" placeholder="Cari peraturan, formulir, atau buku saku..." />
+            @if(filled($search))
+              <a href="{{ url()->current() }}" class="upg-search-clear" title="Reset pencarian" aria-label="Hapus kata kunci pencarian">
+                <i class="icon-base ti tabler-x icon-xs"></i>
+              </a>
+            @endif
             <button class="btn btn-primary rounded-pill px-4" type="submit">
               <i class="icon-base ti tabler-search me-1"></i>Cari
             </button>

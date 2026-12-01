@@ -9,6 +9,7 @@
 @extends('layouts/layoutMaster')
 
 @section('title', 'Hubungi & Konsultasi UPG KKP')
+@section('meta_description', 'Layanan konsultasi dan pertanyaan resmi seputar pengendalian gratifikasi di lingkungan Kementerian Kelautan dan Perikanan (UPG KKP).')
 
 @section('content')
 <!-- Coastal Page Hero Header -->

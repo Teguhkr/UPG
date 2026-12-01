@@ -15,7 +15,7 @@
   --upg-seafoam-alt: #f4fafc;
   --upg-seafoam-border: #dfeff5;
   --upg-card-border: #d4eaf2;
-  --upg-wave-fill: #ffffff;
+  --upg-wave-fill: var(--bs-body-bg, #ffffff);
   --upg-footer-wave-solid: #053a5c;
   --upg-footer-wave-tint: #0b7a94;
 }
@@ -36,9 +36,23 @@
   --upg-seafoam-alt: #0d1d2b;
   --upg-seafoam-border: #1e3b52;
   --upg-card-border: #203e56;
-  --upg-wave-fill: var(--bs-paper-bg, #2f3349);
+  --upg-wave-fill: var(--bs-body-bg, #091826);
   --upg-footer-wave-solid: #04253b;
   --upg-footer-wave-tint: #1d9cb8;
+}
+
+/* Option 4 Dark Mode Surface Alignment (Samudra Malam) for Public Front & Auth */
+[data-bs-theme='dark'][data-template='front-menu-template'],
+[data-bs-theme='dark'][data-template='blank-menu-template'] {
+  --bs-body-bg: #091826;
+  --bs-body-bg-rgb: 9, 24, 38;
+  --bs-paper-bg: #0f2234;
+  --bs-card-bg: #0f2234;
+  --bs-border-color: #1e3b52;
+  --bs-heading-color: #f1f7fc;
+  --bs-body-color: #c4d9e8;
+  --bs-secondary-color: #9eb9cb;
+  --bs-tertiary-bg: #112434;
 }
 
 .upg-prose {
@@ -787,6 +801,230 @@
   border-color: #244661;
 }
 
+/* GOL KPK Logo Adaptive Backdrop (keeps dark logo lines crisp in Dark Mode) */
+.upg-gol-logo-badge {
+  border-radius: 0.9rem;
+  transition: background-color 0.2s ease, padding 0.2s ease;
+}
+
+[data-bs-theme='dark'] .upg-gol-logo-badge {
+  background-color: #ffffff;
+  padding: 0.65rem 1.15rem;
+  box-shadow: 0 6px 18px rgba(0, 10, 20, 0.28);
+}
+
+/* Homepage Infografis Lightbox Card Affordance */
+.upg-info-thumb {
+  cursor: pointer;
+  background-color: var(--bs-paper-bg, #ffffff);
+}
+
+.upg-info-thumb:focus-visible {
+  outline: 2px solid var(--upg-blue);
+  outline-offset: 2px;
+}
+
+.upg-info-zoom-pill {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background-color: rgba(5, 58, 92, 0.78);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.upg-info-thumb:hover .upg-info-zoom-pill,
+.upg-info-thumb:focus-visible .upg-info-zoom-pill {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Search Pill Reset (×) Button */
+.upg-search-clear {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background-color: #fdf0f0;
+  color: #c2272c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-inline-end: 0.35rem;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.upg-search-clear:hover,
+.upg-search-clear:focus-visible {
+  background-color: #c2272c;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+[data-bs-theme='dark'] .upg-search-clear {
+  background-color: rgba(220, 58, 64, 0.2);
+  color: #fda4af;
+}
+
+[data-bs-theme='dark'] .upg-search-clear:hover,
+[data-bs-theme='dark'] .upg-search-clear:focus-visible {
+  background-color: #dc3a40;
+  color: #ffffff;
+}
+
+/* Admin Login Ocean Split-Card (Option 4) */
+.upg-auth-shell {
+  background-color: #eaf7fb;
+  background-image:
+    linear-gradient(
+      125deg,
+      rgba(232, 246, 252, 0.92) 0%,
+      rgba(239, 250, 253, 0.80) 52%,
+      rgba(214, 240, 249, 0.34) 100%
+    ),
+    url('/assets/img/backgrounds/kkp.png');
+  background-position: center right;
+  background-repeat: no-repeat;
+  background-size: cover;
+  overflow: hidden;
+}
+
+[data-bs-theme='dark'] .upg-auth-shell {
+  background-color: #071b2d;
+  background-image:
+    linear-gradient(
+      125deg,
+      rgba(7, 27, 45, 0.96) 0%,
+      rgba(8, 39, 64, 0.90) 52%,
+      rgba(6, 56, 86, 0.82) 100%
+    ),
+    url('/assets/img/backgrounds/kkp.png');
+}
+
+.upg-auth-card {
+  background-color: var(--bs-paper-bg, #ffffff);
+  border: 1px solid var(--upg-card-border);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px rgba(4, 78, 108, 0.14);
+  overflow: hidden;
+}
+
+[data-bs-theme='dark'] .upg-auth-card {
+  box-shadow: 0 26px 64px rgba(0, 10, 20, 0.55);
+}
+
+.upg-auth-brand-panel {
+  background: linear-gradient(155deg, #053a5c 0%, #044c72 52%, #066b8a 100%);
+}
+
+.upg-auth-logo-pill {
+  background-color: #ffffff;
+  border-radius: 0.9rem;
+  padding: 0.55rem 1.05rem;
+  box-shadow: 0 10px 24px rgba(3, 37, 60, 0.24);
+}
+
+.upg-auth-security-box {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.upg-auth-form-panel {
+  background-color: var(--bs-paper-bg, #ffffff);
+}
+
+/* Dark Mode Deep-Ocean Polish & WCAG Contrast Refinements */
+[data-bs-theme='dark'] .upg-gol-card,
+[data-bs-theme='dark'] .upg-contact-panel,
+[data-bs-theme='dark'] .upg-news-card {
+  background-color: #0f2234;
+  border-color: #1e3b52;
+  box-shadow: 0 18px 42px rgba(0, 10, 20, 0.38);
+}
+
+[data-bs-theme='dark'] .upg-pillar-icon {
+  background-color: #0b1b2b;
+  box-shadow: 0 4px 12px rgba(0, 10, 20, 0.35);
+}
+
+[data-bs-theme='dark'] .upg-page-hero .breadcrumb-item,
+[data-bs-theme='dark'] .upg-page-hero .breadcrumb-item + .breadcrumb-item::before {
+  color: #9eb9cb;
+}
+
+[data-bs-theme='dark'] .upg-page-hero .breadcrumb-item a {
+  color: #67d4ec;
+}
+
+[data-bs-theme='dark'] .upg-page-hero .breadcrumb-item.active {
+  color: #edf6fc;
+}
+
+[data-bs-theme='dark'] .upg-cat-item {
+  background-color: #0b1b2b;
+  border-color: #1e3b52;
+  color: #d6e7f2;
+}
+
+[data-bs-theme='dark'] .upg-cat-item:hover {
+  border-color: rgba(56, 163, 232, 0.55);
+  color: #67d4ec;
+}
+
+[data-bs-theme='dark'] .upg-cat-item.is-active {
+  background-color: #0272bd;
+  border-color: #0272bd;
+  color: #ffffff;
+}
+
+[data-bs-theme='dark'] .upg-faq-num {
+  background-color: #0b1b2b;
+  border-color: #244661;
+  color: #67d4ec;
+}
+
+[data-bs-theme='dark'] .upg-download-table tbody td {
+  border-color: #1a3449;
+}
+
+[data-bs-theme='dark'] .upg-auth-form-panel .input-group-text,
+[data-bs-theme='dark'] .upg-contact-panel .form-control,
+[data-bs-theme='dark'] .upg-auth-form-panel .form-control {
+  background-color: #0b1b2b;
+  border-color: #244661;
+  color: #edf6fc;
+}
+
+[data-bs-theme='dark'] .upg-auth-form-panel .form-control::placeholder,
+[data-bs-theme='dark'] .upg-contact-panel .form-control::placeholder {
+  color: #7ea0b8;
+}
+
+[data-bs-theme='dark'] .modal-content {
+  background-color: #0f2234;
+  border: 1px solid #1e3b52;
+}
+
+[data-bs-theme='dark'][data-template='front-menu-template'] .text-primary,
+[data-bs-theme='dark'][data-template='blank-menu-template'] .text-primary {
+  color: #5cc4ff !important;
+}
+
+[data-bs-theme='dark'][data-template='front-menu-template'] .landing-navbar .nav-link.active,
+[data-bs-theme='dark'][data-template='front-menu-template'] .landing-navbar .nav-link:hover {
+  color: #5cc4ff !important;
+}
+
 /* Forced Colors Mode Accessibility Fallback */
 @media (forced-colors: active) {
   .upg-gol-card,
@@ -801,13 +1039,15 @@
   .upg-btn-gol,
   .upg-btn-teal-outline,
   .upg-search-pill,
+  .upg-search-clear,
   .upg-sidebar-seafoam,
   .upg-cat-item,
   .upg-ext-badge,
   .upg-segmented,
   .upg-mascot-callout,
   .upg-prev-next-card,
-  .upg-copy-btn {
+  .upg-copy-btn,
+  .upg-auth-card {
     border: 1px solid CanvasText;
   }
 

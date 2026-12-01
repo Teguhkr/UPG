@@ -249,12 +249,24 @@ nav.layout-navbar {
     &::before {
       backdrop-filter: saturate(100%) blur(6px);
     }
-    .landing-navbar{
-      background-color: var(--#{$prefix}paper-bg);
-      box-shadow: var(--#{$prefix}box-shadow-sm);
+    .landing-navbar {
+      background-color: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 12px 30px rgba(5, 58, 92, 0.10);
+
+      [data-bs-theme='dark'] & {
+        background-color: rgba(11, 29, 44, 0.96);
+        border-color: rgba(103, 212, 236, 0.24);
+        box-shadow: 0 12px 32px rgba(0, 10, 20, 0.45);
+      }
     }
   }
   .menu-text {
     color: var(--#{$prefix}heading-color);
   }
+}
+
+[data-bs-theme='dark'] nav.layout-navbar .navbar.landing-navbar .dropdown-menu {
+  background-color: #0f2234;
+  border-color: #1e3b52;
+  box-shadow: 0 14px 34px rgba(0, 10, 20, 0.48);
 }

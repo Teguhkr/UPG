@@ -5,6 +5,10 @@
 @extends('layouts/layoutMaster')
 
 @section('title', $pageTitle)
+@section('meta_description', \Illuminate\Support\Str::limit(trim(strip_tags($article->excerpt ?: $article->content)), 160))
+@if($article->image_url)
+  @section('og_image', $article->image_url)
+@endif
 
 @section('content')
 <!-- Coastal Page Hero -->

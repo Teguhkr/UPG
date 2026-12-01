@@ -59,8 +59,10 @@
             <div class="card-body p-6 text-center">
               <span class="upg-eyebrow mb-3">Layanan Pelaporan Resmi</span>
               <a href="{{ $golUrl }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none d-block">
-                <img src="{{ asset('storage/upg-media/tombol/gol-logo.png') }}" alt="GOL KPK"
-                  class="img-fluid mb-3" style="max-height: 102px;" />
+                <span class="upg-gol-logo-badge d-inline-block mb-3">
+                  <img src="{{ asset('storage/upg-media/tombol/gol-logo.png') }}" alt="GOL KPK"
+                    class="img-fluid d-block" style="max-height: 92px;" />
+                </span>
                 <h4 class="upg-gol-card-title fw-bold mb-2">Lapor Gratifikasi Online</h4>
                 <p class="text-body-secondary small mb-4">Klik di sini untuk melaporkan penerimaan atau penolakan gratifikasi melalui aplikasi resmi GOL KPK RI.</p>
                 <span class="btn upg-btn-gol btn-lg w-100">
@@ -201,12 +203,21 @@
       <div class="row g-5 mb-6" data-motion-stagger>
         @foreach($infografis as $info)
           <div class="col-6 col-md-4 col-lg-2" data-motion-item>
-            <a href="{{ route('publikasi.infografis') }}" class="card upg-news-card h-100 shadow-sm text-decoration-none overflow-hidden">
-              <img src="{{ $info->thumbnail_url }}" alt="{{ $info->title }}" class="card-img-top object-fit-cover" loading="lazy" decoding="async" style="height: 180px;" />
-              <div class="card-body p-2 text-center">
+            <button type="button"
+              class="card upg-news-card upg-info-thumb h-100 w-100 shadow-sm text-decoration-none overflow-hidden border-0 p-0 text-start"
+              data-bs-toggle="modal" data-bs-target="#homeInfografisModal"
+              data-title="{{ $info->title }}" data-img="{{ $info->file_url }}"
+              aria-label="Pratinjau infografis: {{ $info->title }}">
+              <div class="position-relative w-100 overflow-hidden">
+                <img src="{{ $info->thumbnail_url }}" alt="{{ $info->title }}" class="card-img-top object-fit-cover" loading="lazy" decoding="async" style="height: 180px;" />
+                <span class="upg-info-zoom-pill" aria-hidden="true">
+                  <i class="icon-base ti tabler-zoom-in icon-xs"></i>
+                </span>
+              </div>
+              <div class="card-body p-2 text-center w-100">
                 <small class="text-heading fw-medium d-block text-truncate">{{ $info->title }}</small>
               </div>
-            </a>
+            </button>
           </div>
         @endforeach
       </div>
@@ -235,4 +246,48 @@
     </div>
   </section>
 </div>
+
+<!-- Homepage Infografis Lightbox Modal -->
+<div class="modal fade" id="homeInfografisModal" tabindex="-1" aria-labelledby="homeInfografisModalTitle" aria-hidden="true" data-lenis-prevent>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-bottom">
+        <h5 class="modal-title upg-heading-ink fw-bold" id="homeInfografisModalTitle">Infografis UPG KKP</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body text-center p-4">
+        <img id="homeInfografisModalImg" src="" alt="" class="img-fluid rounded-3" style="max-height: 70vh;" />
+      </div>
+      <div class="modal-footer border-top justify-content-between flex-wrap gap-2">
+        <a href="{{ route('publikasi.infografis') }}" class="btn btn-sm upg-btn-teal-outline rounded-pill px-3">
+          Lihat Semua Infografis
+        </a>
+        <a id="homeInfografisModalDownload" href="#" download class="btn btn-primary btn-sm rounded-pill px-4">
+          <i class="icon-base ti tabler-download me-1"></i>Unduh Poster
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+@endsection
+
+@section('page-script')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const modal = document.getElementById('homeInfografisModal');
+  if (!modal) return;
+  modal.addEventListener('show.bs.modal', function (event) {
+    const trigger = event.relatedTarget;
+    if (!trigger) return;
+    const imgUrl = trigger.getAttribute('data-img') || '';
+    const title = trigger.getAttribute('data-title') || 'Infografis UPG KKP';
+    document.getElementById('homeInfografisModalTitle').textContent = title;
+    const imgEl = document.getElementById('homeInfografisModalImg');
+    imgEl.src = imgUrl;
+    imgEl.alt = title;
+    const dlEl = document.getElementById('homeInfografisModalDownload');
+    if (dlEl) dlEl.href = imgUrl;
+  });
+});
+</script>
 @endsection

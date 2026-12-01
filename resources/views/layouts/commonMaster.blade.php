@@ -44,27 +44,40 @@
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
+  @php
+    $pageTitleRaw = trim($__env->yieldContent('title'));
+    $templateName = config('variables.templateName') ?: 'UPG KKP';
+    $templateSuffix = config('variables.templateSuffix') ?: 'Unit Pengendalian Gratifikasi KKP RI';
+    $seoTitle = $pageTitleRaw !== '' ? "{$pageTitleRaw} | {$templateName}" : (config('variables.ogTitle') ?: $templateName);
+    $seoDescription = trim($__env->yieldContent('meta_description')) ?: (config('variables.templateDescription') ?: '');
+    $seoOgType = trim($__env->yieldContent('og_type')) ?: (config('variables.ogType') ?: 'website');
+    $seoOgImageRaw = trim($__env->yieldContent('og_image')) ?: (config('variables.ogImage') ?: 'assets/img/backgrounds/kkp.png');
+    $seoOgImage = Str::startsWith($seoOgImageRaw, ['http://', 'https://']) ? $seoOgImageRaw : asset(ltrim($seoOgImageRaw, '/'));
+    $seoCanonical = trim($__env->yieldContent('canonical')) ?: url()->current();
+    $seoRobots = trim($__env->yieldContent('meta_robots')) ?: ($isAdminLayout ? 'noindex, nofollow' : 'index, follow');
+  @endphp
+
   <title>
-    @yield('title') | {{ config('variables.templateName') ? config('variables.templateName') : 'TemplateName' }}
-    - {{ config('variables.templateSuffix') ? config('variables.templateSuffix') : 'TemplateSuffix' }}
+    {{ $pageTitleRaw !== '' ? $pageTitleRaw . ' | ' : '' }}{{ $templateName }} - {{ $templateSuffix }}
   </title>
-  <meta name="description"
-    content="{{ config('variables.templateDescription') ? config('variables.templateDescription') : '' }}" />
-  <meta name="keywords"
-    content="{{ config('variables.templateKeyword') ? config('variables.templateKeyword') : '' }}" />
-  <meta property="og:title" content="{{ config('variables.ogTitle') ? config('variables.ogTitle') : '' }}" />
-  <meta property="og:type" content="{{ config('variables.ogType') ? config('variables.ogType') : '' }}" />
-  <meta property="og:url" content="{{ config('variables.productPage') ? config('variables.productPage') : '' }}" />
-  <meta property="og:image" content="{{ config('variables.ogImage') ? config('variables.ogImage') : '' }}" />
-  <meta property="og:description"
-    content="{{ config('variables.templateDescription') ? config('variables.templateDescription') : '' }}" />
-  <meta property="og:site_name"
-    content="{{ config('variables.creatorName') ? config('variables.creatorName') : '' }}" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="{{ $seoDescription }}" />
+  <meta name="keywords" content="{{ config('variables.templateKeyword') ? config('variables.templateKeyword') : '' }}" />
+  <meta name="robots" content="{{ $seoRobots }}" />
+  <meta property="og:title" content="{{ $seoTitle }}" />
+  <meta property="og:type" content="{{ $seoOgType }}" />
+  <meta property="og:url" content="{{ $seoCanonical }}" />
+  <meta property="og:image" content="{{ $seoOgImage }}" />
+  <meta property="og:description" content="{{ $seoDescription }}" />
+  <meta property="og:site_name" content="{{ config('variables.creatorName') ? config('variables.creatorName') : $templateName }}" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ $seoTitle }}" />
+  <meta name="twitter:description" content="{{ $seoDescription }}" />
+  <meta name="twitter:image" content="{{ $seoOgImage }}" />
   <!-- laravel CRUD token -->
   <meta name="csrf-token" content="{{ csrf_token() }}" />
   <!-- Canonical SEO -->
-  <link rel="canonical" href="{{ config('variables.productPage') ? config('variables.productPage') : '' }}" />
+  <link rel="canonical" href="{{ $seoCanonical }}" />
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{ asset('storage/upg-media/logo/favicon.png') }}" />
 
