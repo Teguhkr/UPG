@@ -320,4 +320,32 @@ class UpgPortalTest extends TestCase
             ->assertSee('Kembali ke Beranda')
             ->assertSee('<meta name="robots" content="noindex, nofollow" />', false);
     }
+
+    public function test_admin_sidebar_marks_current_section_as_active_on_all_pages(): void
+    {
+        $admin = User::where('username', 'adminupg')->firstOrFail();
+
+        $cases = [
+            '/admin' => 'Dashboard',
+            '/admin/articles' => 'Artikel & Berita',
+            '/admin/articles/create' => 'Artikel & Berita',
+            '/admin/categories' => 'Kategori',
+            '/admin/faqs' => 'FAQ & Contoh Kasus',
+            '/admin/faqs/create' => 'FAQ & Contoh Kasus',
+            '/admin/downloads' => 'Dokumen Unduh',
+            '/admin/media' => 'Infografis & Video',
+            '/admin/inquiries' => 'Konsultasi Masuk',
+            '/admin/users' => 'Pengguna Admin',
+            '/admin/settings' => 'Pengaturan Situs',
+        ];
+
+        foreach ($cases as $uri => $expectedLabel) {
+            $html = $this->actingAs($admin)->get($uri)->assertOk()->getContent();
+            $this->assertMatchesRegularExpression(
+                '/<li class="menu-item active">\s*<a[^>]*>[\s\S]*?' . preg_quote(e($expectedLabel), '/') . '/u',
+                $html,
+                "Expected sidebar item '{$expectedLabel}' to be active on {$uri}"
+            );
+        }
+    }
 }
