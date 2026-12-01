@@ -59,13 +59,6 @@
       "name": "Pengaturan Situs",
       "icon": "menu-icon icon-base ti tabler-settings",
       "slug": "admin.settings"
-    },
-    {
-      "url": "/",
-      "name": "Lihat Portal Publik",
-      "icon": "menu-icon icon-base ti tabler-world",
-      "slug": "home",
-      "target": "_blank"
     }
   ]
 }

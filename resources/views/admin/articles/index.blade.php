@@ -56,9 +56,14 @@
             </td>
             <td>{{ $article->category->name ?? '-' }}</td>
             <td>
-              <span class="badge {{ $article->is_published ? 'bg-label-success' : 'bg-label-secondary' }}">
-                {{ $article->is_published ? 'Terbit' : 'Draft' }}
-              </span>
+              <form action="{{ route('admin.articles.toggle-publish', $article) }}" method="POST" class="d-inline">
+                @csrf @method('PATCH')
+                <button type="submit"
+                  class="badge upg-status-toggle {{ $article->is_published ? 'bg-label-success' : 'bg-label-secondary' }}"
+                  title="Klik untuk ubah ke {{ $article->is_published ? 'Draft' : 'Terbit' }}">
+                  {{ $article->is_published ? '● Terbit' : '○ Draft' }}
+                </button>
+              </form>
             </td>
             <td>{{ number_format($article->hits) }}</td>
             <td><small>{{ optional($article->published_at)->format('d/m/Y') }}</small></td>
@@ -69,7 +74,9 @@
               <a href="{{ route('admin.articles.edit', $article) }}" class="btn btn-sm btn-icon btn-label-primary" title="Edit">
                 <i class="icon-base ti tabler-edit"></i>
               </a>
-              <form action="{{ route('admin.articles.destroy', $article) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus artikel ini?')">
+              <form action="{{ route('admin.articles.destroy', $article) }}" method="POST" class="d-inline"
+                data-confirm-title="Hapus Artikel Ini?"
+                data-confirm-delete="Artikel &quot;{{ $article->title }}&quot; akan dihapus permanen dan tidak dapat dikembalikan.">
                 @csrf @method('DELETE')
                 <button type="submit" class="btn btn-sm btn-icon btn-label-danger" title="Hapus">
                   <i class="icon-base ti tabler-trash"></i>

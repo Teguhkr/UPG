@@ -11,9 +11,15 @@ $isSuperAdmin = auth()->user()?->isSuperAdmin() ?? false;
   <!-- ! Hide app brand if navbar-full -->
   @if (!isset($navbarFull))
   <div class="app-brand demo">
-    <a href="{{ url('/') }}" class="app-brand-link">
-      <span class="app-brand-logo demo">@include('_partials.macros')</span>
-      <span class="app-brand-text demo menu-text fw-bold ms-3">{{ config('variables.templateName') }}</span>
+    <a href="{{ route('admin.dashboard') }}" class="app-brand-link align-items-center">
+      <span class="app-brand-logo demo">@include('_partials.macros', ['height' => '34'])</span>
+      <span class="app-brand-text demo menu-text fw-bold ms-3 d-flex flex-column lh-1">
+        <span class="fw-extrabold fs-6">
+          <span class="upg-brand-u">U</span><span class="upg-brand-p">P</span><span class="upg-brand-g">G</span>
+          <span class="upg-brand-kkp fw-bold">KKP</span>
+        </span>
+        <span class="upg-brand-sub mt-1">Panel Pengelola</span>
+      </span>
     </a>
 
     <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
@@ -61,9 +67,11 @@ $isSuperAdmin = auth()->user()?->isSuperAdmin() ?? false;
         <i class="{{ $menu->icon }}"></i>
         @endisset
         <div>{{ isset($menu->name) ? __($menu->name) : '' }}</div>
-        @isset($menu->badge)
-        <div class="badge bg-{{ $menu->badge[0] }} rounded-pill ms-auto">{{ $menu->badge[1] }}</div>
-        @endisset
+        @if (($menu->slug ?? null) === 'admin.inquiries' && ($newInquiriesCount ?? 0) > 0)
+          <div class="badge bg-danger rounded-pill ms-auto" title="{{ $newInquiriesCount }} konsultasi baru menunggu tindak lanjut">{{ $newInquiriesCount }}</div>
+        @elseif (isset($menu->badge))
+          <div class="badge bg-{{ $menu->badge[0] }} rounded-pill ms-auto">{{ $menu->badge[1] }}</div>
+        @endif
       </a>
 
       {{-- submenu --}}

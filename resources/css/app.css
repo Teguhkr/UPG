@@ -1025,6 +1025,29 @@
   color: #5cc4ff !important;
 }
 
+/* Admin Dashboard Clickable KPI Cards & Status Toggle Pill */
+.upg-kpi-link {
+  color: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.upg-kpi-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--upg-blue);
+  box-shadow: 0 10px 24px rgba(2, 114, 189, 0.12);
+}
+
+.upg-status-toggle {
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.upg-status-toggle:hover {
+  transform: scale(1.04);
+  filter: brightness(0.96);
+}
+
 /* Forced Colors Mode Accessibility Fallback */
 @media (forced-colors: active) {
   .upg-gol-card,

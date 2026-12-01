@@ -5,9 +5,12 @@ namespace Tests\Feature;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\Faq;
+use App\Models\Inquiry;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -346,6 +349,124 @@ class UpgPortalTest extends TestCase
                 $html,
                 "Expected sidebar item '{$expectedLabel}' to be active on {$uri}"
             );
+        }
+    }
+
+    public function test_login_rate_limiter_blocks_repeated_failed_attempts(): void
+    {
+        $login = 'ratelimit-test-' . uniqid();
+        $throttleKey = 'admin-login:' . strtolower($login) . '|127.0.0.1';
+        RateLimiter::clear($throttleKey);
+
+        try {
+            for ($i = 0; $i < 5; $i++) {
+                $this->post('/admin/login', [
+                    'login' => $login,
+                    'password' => 'salah-sekali',
+                ])->assertSessionHasErrors('login');
+            }
+
+            $response = $this->post('/admin/login', [
+                'login' => $login,
+                'password' => 'salah-sekali',
+            ]);
+
+            $response->assertSessionHasErrors('login');
+            $this->assertStringContainsString('Terlalu banyak percobaan masuk', session('errors')->first('login'));
+        } finally {
+            RateLimiter::clear($throttleKey);
+        }
+    }
+
+    public function test_contact_honeypot_ignores_bot_submissions_without_saving(): void
+    {
+        $before = Inquiry::count();
+
+        $this->post('/profil/hubungi-upg-kkp', [
+            'name' => 'Spam Bot',
+            'email' => 'bot@spam.invalid',
+            'subject' => 'Promo Spam',
+            'message' => 'Ini adalah pesan spam otomatis dari bot.',
+            'website' => 'https://spam.example',
+        ])->assertRedirect('/profil/hubungi-upg-kkp');
+
+        $this->assertSame($before, Inquiry::count());
+    }
+
+    public function test_authenticated_user_can_update_own_profile_and_password(): void
+    {
+        $user = User::factory()->create([
+            'username' => 'profile-test-' . uniqid(),
+            'role' => 'editor',
+            'password' => Hash::make('OldPassword123'),
+        ]);
+
+        try {
+            $this->actingAs($user)->get('/admin/profile')->assertOk()->assertSee('Ubah Password Mandiri');
+
+            $this->actingAs($user)->put('/admin/profile', [
+                'name' => 'Editor Diperbarui',
+                'email' => $user->email,
+            ])->assertRedirect('/admin/profile');
+
+            $this->assertSame('Editor Diperbarui', $user->fresh()->name);
+
+            // Wrong current password should fail
+            $this->actingAs($user)->put('/admin/profile/password', [
+                'current_password' => 'SalahPassword',
+                'password' => 'NewPassword456',
+                'password_confirmation' => 'NewPassword456',
+            ])->assertSessionHasErrors('current_password', null, 'password');
+
+            // Valid current password should update
+            $this->actingAs($user)->put('/admin/profile/password', [
+                'current_password' => 'OldPassword123',
+                'password' => 'NewPassword456',
+                'password_confirmation' => 'NewPassword456',
+            ])->assertRedirect('/admin/profile');
+
+            $this->assertTrue(Hash::check('NewPassword456', $user->fresh()->password));
+        } finally {
+            $user->delete();
+        }
+    }
+
+    public function test_dynamic_sitemap_xml_returns_valid_xml_with_public_urls(): void
+    {
+        $response = $this->get('/sitemap.xml');
+        $response->assertOk();
+        $this->assertStringContainsString('application/xml', (string) $response->headers->get('Content-Type'));
+        $response->assertSee('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', false);
+        $response->assertSee(route('home'), false);
+        $response->assertSee(route('downloads.index'), false);
+    }
+
+    public function test_admin_can_quick_toggle_publish_status_for_article_and_faq(): void
+    {
+        $admin = User::where('username', 'adminupg')->firstOrFail();
+
+        DB::beginTransaction();
+
+        try {
+            $article = Article::firstOrFail();
+            $initialArticleState = (bool) $article->is_published;
+
+            $this->actingAs($admin)
+                ->patch(route('admin.articles.toggle-publish', $article))
+                ->assertRedirect();
+
+            $this->assertSame(! $initialArticleState, (bool) $article->fresh()->is_published);
+
+            $faq = Faq::firstOrFail();
+            $initialFaqState = (bool) $faq->is_published;
+
+            $this->actingAs($admin)
+                ->patch(route('admin.faqs.toggle-publish', $faq))
+                ->assertRedirect();
+
+            $this->assertSame(! $initialFaqState, (bool) $faq->fresh()->is_published);
+        } finally {
+            DB::rollBack();
         }
     }
 }

@@ -75,6 +75,11 @@
           </div>
         </li>
         <li><div class="dropdown-divider my-1 mx-n2"></div></li>
+        <li>
+          <a class="dropdown-item" href="{{ route('admin.profile.edit') }}">
+            <i class="icon-base ti tabler-user-cog me-3 icon-md"></i><span>Akun &amp; Ubah Password</span>
+          </a>
+        </li>
         @if (Auth::user()?->isSuperAdmin())
           <li>
             <a class="dropdown-item" href="{{ route('admin.settings.index') }}">

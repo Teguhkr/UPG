@@ -1,2 +1,5 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /cari
+
+Sitemap: https://upg.kkp.go.id/sitemap.xml

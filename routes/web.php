@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DownloadController as AdminDownloadController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
 use App\Http\Controllers\Admin\MediaItemController as AdminMediaItemController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Middleware\EnsureSuperAdmin;
@@ -17,12 +18,14 @@ use App\Http\Controllers\Frontend\DownloadController;
 use App\Http\Controllers\Frontend\FaqController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\MediaController;
+use App\Http\Controllers\Frontend\SitemapController;
 use App\Http\Controllers\language\LanguageController;
 use Illuminate\Support\Facades\Route;
 
 // Public Portal Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/cari', [HomeController::class, 'search'])->name('search');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Profil
 Route::get('/profil/tentang-upg', [ArticleController::class, 'tentangUpg'])->name('profil.tentang');
@@ -63,11 +66,18 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/profile', [AdminProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/profile', [AdminProfileController::class, 'updateProfile'])->name('profile.update');
+        Route::put('/profile/password', [AdminProfileController::class, 'updatePassword'])->name('profile.password');
 
+        Route::patch('/articles/{article}/toggle-publish', [AdminArticleController::class, 'togglePublish'])
+            ->name('articles.toggle-publish');
         Route::delete('/articles/{article}/featured-image', [AdminArticleController::class, 'destroyFeaturedImage'])
             ->name('articles.featured-image.destroy');
         Route::resource('articles', AdminArticleController::class)->except(['show']);
         Route::resource('categories', AdminCategoryController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::patch('/faqs/{faq}/toggle-publish', [AdminFaqController::class, 'togglePublish'])
+            ->name('faqs.toggle-publish');
         Route::resource('faqs', AdminFaqController::class)->except(['show']);
         Route::resource('downloads', AdminDownloadController::class)->except(['show']);
         Route::resource('media', AdminMediaItemController::class)->except(['show']);

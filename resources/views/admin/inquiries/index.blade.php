@@ -46,9 +46,9 @@
               <button type="button" class="btn btn-sm btn-label-primary" data-bs-toggle="modal" data-bs-target="#inqModal{{ $inq->id }}">
                 Detail / Tindak Lanjut
               </button>
-              <form action="{{ route('admin.inquiries.destroy', $inq) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus pesan ini?')">
+              <form action="{{ route('admin.inquiries.destroy', $inq) }}" method="POST" class="d-inline" data-confirm-delete="Pesan konsultasi &quot;{{ $inq->subject }}&quot; akan dihapus permanen.">
                 @csrf @method('DELETE')
-                <button type="submit" class="btn btn-sm btn-icon btn-label-danger"><i class="icon-base ti tabler-trash"></i></button>
+                <button type="submit" class="btn btn-sm btn-icon btn-label-danger" title="Hapus"><i class="icon-base ti tabler-trash"></i></button>
               </form>
             </td>
           </tr>
@@ -73,9 +73,31 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body">
+          @php
+            $mailSubject = rawurlencode('Re: ' . $inq->subject);
+            $mailBody = rawurlencode("Yth. Bapak/Ibu {$inq->name},\n\nMenindaklanjuti konsultasi Anda melalui Portal UPG KKP terkait \"{$inq->subject}\":\n\n");
+            $rawDigits = preg_replace('/[^0-9]/', '', (string) $inq->phone);
+            $waNumber = '';
+            if ($rawDigits !== '') {
+                $waNumber = str_starts_with($rawDigits, '0') ? '62' . substr($rawDigits, 1) : (str_starts_with($rawDigits, '62') ? $rawDigits : '62' . $rawDigits);
+            }
+            $waText = rawurlencode("Yth. Bapak/Ibu {$inq->name}, menindaklanjuti konsultasi Anda di Portal UPG KKP terkait \"{$inq->subject}\".");
+          @endphp
           <p class="mb-2"><strong>Dari:</strong> {{ $inq->name }} ({{ $inq->email }}) | <strong>Telp:</strong> {{ $inq->phone ?: '-' }}</p>
           <p class="mb-3"><strong>Unit Kerja:</strong> {{ $inq->unit_kerja ?: '-' }}</p>
           <div class="p-3 bg-body-secondary rounded mb-4">{!! nl2br(e($inq->message)) !!}</div>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 p-3 rounded border border-dashed mb-4">
+            <span class="small fw-semibold text-body-secondary me-1">Balas Cepat:</span>
+            <a href="mailto:{{ $inq->email }}?subject={{ $mailSubject }}&body={{ $mailBody }}" class="btn btn-sm btn-label-primary">
+              <i class="icon-base ti tabler-mail me-1"></i>Balas via Email
+            </a>
+            @if($waNumber !== '')
+              <a href="https://wa.me/{{ $waNumber }}?text={{ $waText }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-label-success">
+                <i class="icon-base ti tabler-brand-whatsapp me-1"></i>Hubungi WhatsApp
+              </a>
+            @endif
+          </div>
           <div class="mb-3">
             <label class="form-label">Status Penanganan</label>
             <select name="status" class="form-select">

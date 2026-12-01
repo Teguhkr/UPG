@@ -177,6 +177,10 @@
 
             <form method="POST" action="{{ route('contact.store') }}" data-contact-form>
               @csrf
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" value="" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="row g-4">
                 <div class="col-md-6">
                   <label class="form-label fw-semibold" for="name">Nama Lengkap <span class="text-danger">*</span></label>

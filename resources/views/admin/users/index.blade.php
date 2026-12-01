@@ -124,9 +124,11 @@
                     <i class="icon-base ti tabler-edit"></i>
                   </button>
                   @if($user->id !== auth()->id())
-                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus pengguna ini?')">
+                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="d-inline"
+                      data-confirm-title="Hapus Pengguna Ini?"
+                      data-confirm-delete="Akun &quot;{{ $user->name }}&quot; ({{ $user->username }}) akan dihapus permanen.">
                       @csrf @method('DELETE')
-                      <button type="submit" class="btn btn-sm btn-icon btn-label-danger"><i class="icon-base ti tabler-trash"></i></button>
+                      <button type="submit" class="btn btn-sm btn-icon btn-label-danger" title="Hapus"><i class="icon-base ti tabler-trash"></i></button>
                     </form>
                   @endif
                 </td>

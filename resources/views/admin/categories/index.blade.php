@@ -82,9 +82,10 @@
                   <button type="button" class="btn btn-sm btn-icon btn-label-primary" data-bs-toggle="modal"
                     data-bs-target="#editCatModal{{ $cat->id }}"><i class="icon-base ti tabler-edit"></i></button>
                   <form action="{{ route('admin.categories.destroy', $cat) }}" method="POST" class="d-inline"
-                    onsubmit="return confirm('Hapus kategori ini?')">
+                    data-confirm-title="Hapus Kategori Ini?"
+                    data-confirm-delete="Kategori &quot;{{ $cat->name }}&quot; akan dihapus permanen.">
                     @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-sm btn-icon btn-label-danger"><i class="icon-base ti tabler-trash"></i></button>
+                    <button type="submit" class="btn btn-sm btn-icon btn-label-danger" title="Hapus"><i class="icon-base ti tabler-trash"></i></button>
                   </form>
                 </td>
               </tr>

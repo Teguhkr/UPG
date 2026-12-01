@@ -124,6 +124,15 @@ class FaqController extends Controller
             ->with('success', 'Item FAQ / Contoh Kasus berhasil dihapus.');
     }
 
+    public function togglePublish(Faq $faq): RedirectResponse
+    {
+        $nextState = ! $faq->is_published;
+        $faq->update(['is_published' => $nextState]);
+
+        return redirect()->back()
+            ->with('success', $nextState ? 'Item FAQ berhasil diterbitkan.' : 'Item FAQ diubah ke status Draft.');
+    }
+
     /**
      * Re-sequence sort_order (1..N) for a category_type, placing the prioritized
      * item at the requested position so existing items shift down cleanly.
