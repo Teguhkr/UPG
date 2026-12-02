@@ -1,4 +1,5 @@
 /.phpunit.cache
+/deploy-cpanel
 /node_modules
 /public/build
 /public/hot
