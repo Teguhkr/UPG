@@ -64,6 +64,7 @@
               <option value="super_admin" @selected(old('role') === 'super_admin')>Super Admin</option>
               <option value="editor" @selected(old('role', 'editor') === 'editor')>Editor</option>
               <option value="operator" @selected(old('role') === 'operator')>Operator</option>
+              <option value="admin_unit_kerja" @selected(old('role') === 'admin_unit_kerja')>Admin Unit Kerja</option>
             </select>
           </div>
           <div class="mb-3">
@@ -123,9 +124,11 @@
                     <i class="icon-base ti tabler-edit"></i>
                   </button>
                   @if($user->id !== auth()->id())
-                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus pengguna ini?')">
+                    <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="d-inline"
+                      data-confirm-title="Hapus Pengguna Ini?"
+                      data-confirm-delete="Akun &quot;{{ $user->name }}&quot; ({{ $user->username }}) akan dihapus permanen.">
                       @csrf @method('DELETE')
-                      <button type="submit" class="btn btn-sm btn-icon btn-label-danger"><i class="icon-base ti tabler-trash"></i></button>
+                      <button type="submit" class="btn btn-sm btn-icon btn-label-danger" title="Hapus"><i class="icon-base ti tabler-trash"></i></button>
                     </form>
                   @endif
                 </td>
@@ -172,6 +175,7 @@
                     <option value="super_admin" {{ $user->role === 'super_admin' ? 'selected' : '' }}>Super Admin</option>
                     <option value="editor" {{ $user->role === 'editor' ? 'selected' : '' }}>Editor</option>
                     <option value="operator" {{ $user->role === 'operator' ? 'selected' : '' }}>Operator</option>
+                    <option value="admin_unit_kerja" {{ $user->role === 'admin_unit_kerja' ? 'selected' : '' }}>Admin Unit Kerja</option>
                   </select>
                 </div>
                 <div class="mb-3"><label class="form-label">Password Baru (opsional)</label><input type="password" name="password" class="form-control" placeholder="Kosongkan jika tidak diganti" /></div>

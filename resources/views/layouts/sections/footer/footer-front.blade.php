@@ -5,9 +5,9 @@
 @endphp
 
 <!-- Floating Quick Action Button -->
-<div class="position-fixed bottom-0 end-0 p-4" style="z-index: 1040;">
+<div id="floatingQuickAction" class="position-fixed end-0 me-3" style="bottom: 16px;">
   <div class="btn-group dropup shadow-lg rounded-pill">
-    <button type="button" class="btn btn-primary rounded-pill px-4 py-2 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+    <button type="button" class="btn upg-fab-btn rounded-pill px-4 py-2 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
       <i class="icon-base ti tabler-bolt me-1"></i> Akses Cepat UPG
     </button>
     <ul class="dropdown-menu dropdown-menu-end mb-2 shadow">
@@ -33,6 +33,14 @@
       </li>
     </ul>
   </div>
+</div>
+
+<!-- Organic Ocean Wave Transition into Footer -->
+<div class="upg-footer-wave" aria-hidden="true">
+  <svg viewBox="0 0 1440 54" preserveAspectRatio="none">
+    <path d="M0,22 C300,54 680,2 1080,28 C1260,40 1370,30 1440,20 L1440,54 L0,54 Z" fill="var(--upg-footer-wave-tint)" opacity="0.22" />
+    <path d="M0,32 C380,8 780,52 1180,22 C1310,12 1390,22 1440,28 L1440,54 L0,54 Z" fill="var(--upg-footer-wave-solid)" />
+  </svg>
 </div>
 
 <!-- Footer: Start -->
@@ -67,18 +75,18 @@
           <h6 class="footer-title mb-4">Pranala Luar</h6>
           <ul class="list-unstyled">
             <li class="mb-3">
-              <a href="{{ $golUrl }}" target="_blank" rel="noopener noreferrer" class="footer-link">
+              <a href="{{ $golUrl }}" target="_blank" rel="noopener noreferrer" class="footer-link footer-link-gol">
                 GOL KPK (Pelaporan Online) <i class="icon-base ti tabler-external-link icon-xs ms-1"></i>
               </a>
             </li>
             <li class="mb-3">
               <a href="{{ $kpkUrl }}" target="_blank" rel="noopener noreferrer" class="footer-link">
-                Beranda Gratifikasi KPK <i class="icon-base ti tabler-external-link icon-xs ms-1"></i>
+                Materi Gratifikasi KPK <i class="icon-base ti tabler-external-link icon-xs ms-1"></i>
               </a>
             </li>
             <li class="mb-3">
               <a href="{{ $simulasiUrl }}" target="_blank" rel="noopener noreferrer" class="footer-link">
-                Simulasi Laporan Gratifikasi <i class="icon-base ti tabler-external-link icon-xs ms-1"></i>
+                Prosedur Laporan Gratifikasi <i class="icon-base ti tabler-external-link icon-xs ms-1"></i>
               </a>
             </li>
             <li>
@@ -91,8 +99,15 @@
 
         <div class="col-lg-3 col-md-6">
           <h6 class="footer-title mb-4">Kontak Kami</h6>
-          <div class="mb-3 bg-white rounded p-2 d-inline-block">
-            <img src="{{ asset('storage/upg-media/logo/logo-header-upg-2021.png') }}" alt="Logo UPG KKP" style="height: 44px; width: auto;" />
+          <div class="mb-3 bg-white rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2 shadow-sm">
+            <img src="{{ asset('storage/upg-media/logo/logo-kkp-2021-mid.png') }}" alt="Logo KKP" style="height: 36px; width: auto;" />
+            <div class="ps-2 border-start text-start lh-1">
+              <div class="fw-extrabold fs-6">
+                <span style="color: #0272bd;">U</span><span style="color: #000000;">P</span><span style="color: #c2272c;">G</span>
+                <span style="color: #092438; font-size: 0.82rem;" class="fw-bold">KKP</span>
+              </div>
+              <small style="color: #4a6478; font-size: 0.62rem;" class="fw-medium d-block mt-1">Unit Pengendalian Gratifikasi</small>
+            </div>
           </div>
           <p class="footer-text fw-semibold mb-1">{{ $siteSettings['office_name'] ?? 'Unit Pengendalian Gratifikasi KKP' }}</p>
           <p class="footer-text small mb-2">{!! nl2br(e($siteSettings['office_address'] ?? "Gedung Mina Bahari II Lantai 5\nJl. Medan Merdeka Timur No. 16, Jakarta Pusat 10110")) !!}</p>
@@ -129,3 +144,57 @@
   </div>
 </footer>
 <!-- Footer: End -->
+
+<script>
+  (() => {
+    const quickAction = document.getElementById('floatingQuickAction');
+    const copyright = document.querySelector('.landing-footer .footer-bottom');
+
+    if (!quickAction || !copyright) return;
+
+    let frameId = null;
+    const updateQuickActionPosition = () => {
+
+const buttonHeight = quickAction.getBoundingClientRect().height;
+const copyrightRect = copyright.getBoundingClientRect();
+const copyrightMidpoint = copyrightRect.top + (copyrightRect.height / 2);
+
+const isCopyrightVisible =
+    copyrightRect.bottom > 0 &&
+    copyrightRect.top < window.innerHeight;
+
+const EXTRA_GAP = 16;
+
+if (isCopyrightVisible) {
+    const viewportLimit = Math.max(
+        16,
+        window.innerHeight - buttonHeight - 16
+    );
+
+    const footerLimit =
+        window.innerHeight - copyrightMidpoint + EXTRA_GAP;
+
+    const bottomOffset = Math.min(
+        viewportLimit,
+        Math.max(16, footerLimit)
+    );
+
+    quickAction.style.bottom = `${bottomOffset}px`;
+} else {
+    quickAction.style.bottom = '16px';
+}
+
+
+      frameId = null;
+    };
+
+    const requestPositionUpdate = () => {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(updateQuickActionPosition);
+    };
+
+    window.addEventListener('scroll', requestPositionUpdate, { passive: true });
+    window.addEventListener('resize', requestPositionUpdate);
+    updateQuickActionPosition();
+  })();
+</script>

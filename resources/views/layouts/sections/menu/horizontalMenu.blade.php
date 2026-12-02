@@ -1,6 +1,7 @@
 @php
   use Illuminate\Support\Facades\Route;
   $configData = Helper::appClasses();
+  $isSuperAdmin = auth()->user()?->isSuperAdmin() ?? false;
 @endphp
 <!-- Horizontal Menu -->
 <aside id="layout-menu" class="layout-menu-horizontal menu-horizontal  menu bg-menu-theme flex-grow-0"
@@ -9,24 +10,19 @@
   <div class="{{ $containerNav }} d-flex h-100">
     <ul class="menu-inner">
       @foreach ($menuData[1]->menu as $menu)
+        @if (!$isSuperAdmin && in_array($menu->slug ?? null, ['admin.users', 'admin.settings'], true))
+          @continue
+        @endif
         {{-- active menu method --}}
         @php
           $activeClass = null;
-          $currentRouteName = Route::currentRouteName();
+          $currentRouteName = Route::currentRouteName() ?? '';
+          $menuSlugs = is_array($menu->slug ?? null) ? $menu->slug : (isset($menu->slug) ? [$menu->slug] : []);
 
-          if ($currentRouteName === $menu->slug) {
-              $activeClass = 'active';
-          } elseif (isset($menu->submenu)) {
-              if (gettype($menu->slug) === 'array') {
-                  foreach ($menu->slug as $slug) {
-                      if (str_contains($currentRouteName, $slug) and strpos($currentRouteName, $slug) === 0) {
-                          $activeClass = 'active';
-                      }
-                  }
-              } else {
-                  if (str_contains($currentRouteName, $menu->slug) and strpos($currentRouteName, $menu->slug) === 0) {
-                      $activeClass = 'active';
-                  }
+          foreach ($menuSlugs as $slug) {
+              if ($currentRouteName === $slug || str_starts_with($currentRouteName, $slug . '.')) {
+                  $activeClass = 'active';
+                  break;
               }
           }
         @endphp

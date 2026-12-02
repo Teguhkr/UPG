@@ -67,9 +67,11 @@
               <a href="{{ route('admin.downloads.edit', $dl) }}" class="btn btn-sm btn-icon btn-label-primary" title="Edit">
                 <i class="icon-base ti tabler-edit"></i>
               </a>
-              <form action="{{ route('admin.downloads.destroy', $dl) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus dokumen ini?')">
+              <form action="{{ route('admin.downloads.destroy', $dl) }}" method="POST" class="d-inline"
+                data-confirm-title="Hapus Dokumen Ini?"
+                data-confirm-delete="Dokumen &quot;{{ $dl->title }}&quot; akan dihapus permanen.">
                 @csrf @method('DELETE')
-                <button type="submit" class="btn btn-sm btn-icon btn-label-danger"><i class="icon-base ti tabler-trash"></i></button>
+                <button type="submit" class="btn btn-sm btn-icon btn-label-danger" title="Hapus"><i class="icon-base ti tabler-trash"></i></button>
               </form>
             </td>
           </tr>

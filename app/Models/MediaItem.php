@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ImageThumbnail;
 use Illuminate\Database\Eloquent\Model;
 
 class MediaItem extends Model
@@ -54,6 +55,11 @@ class MediaItem extends Model
         }
 
         return asset('storage/' . ltrim($this->poster_path, '/'));
+    }
+
+    public function getThumbnailUrlAttribute(): ?string
+    {
+        return ImageThumbnail::url($this->file_path, 480, 82);
     }
 }
 

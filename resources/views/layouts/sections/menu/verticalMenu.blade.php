@@ -1,6 +1,7 @@
 @php
 use Illuminate\Support\Facades\Route;
 $configData = Helper::appClasses();
+$isSuperAdmin = auth()->user()?->isSuperAdmin() ?? false;
 @endphp
 
 <aside id="layout-menu" class="layout-menu menu-vertical menu" @foreach ($configData['menuAttributes'] as $attribute=>
@@ -10,9 +11,15 @@ $configData = Helper::appClasses();
   <!-- ! Hide app brand if navbar-full -->
   @if (!isset($navbarFull))
   <div class="app-brand demo">
-    <a href="{{ url('/') }}" class="app-brand-link">
-      <span class="app-brand-logo demo">@include('_partials.macros')</span>
-      <span class="app-brand-text demo menu-text fw-bold ms-3">{{ config('variables.templateName') }}</span>
+    <a href="{{ route('admin.dashboard') }}" class="app-brand-link align-items-center">
+      <span class="app-brand-logo demo">@include('_partials.macros', ['height' => '34'])</span>
+      <span class="app-brand-text demo menu-text fw-bold ms-3 d-flex flex-column lh-1">
+        <span class="fw-extrabold fs-6">
+          <span class="upg-brand-u">U</span><span class="upg-brand-p">P</span><span class="upg-brand-g">G</span>
+          <span class="upg-brand-kkp fw-bold">KKP</span>
+        </span>
+        <span class="upg-brand-sub mt-1">Panel Pengelola</span>
+      </span>
     </a>
 
     <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
@@ -26,6 +33,9 @@ $configData = Helper::appClasses();
 
   <ul class="menu-inner py-1">
     @foreach ($menuData[0]->menu as $menu)
+    @if (!$isSuperAdmin && in_array($menu->slug ?? null, ['admin.users', 'admin.settings'], true))
+      @continue
+    @endif
     {{-- adding active and open class if child is active --}}
 
     {{-- menu headers --}}
@@ -37,25 +47,14 @@ $configData = Helper::appClasses();
     {{-- active menu method --}}
     @php
     $activeClass = null;
-    $currentRouteName = Route::currentRouteName();
+    $currentRouteName = Route::currentRouteName() ?? '';
+    $menuSlugs = is_array($menu->slug ?? null) ? $menu->slug : (isset($menu->slug) ? [$menu->slug] : []);
 
-    if ($currentRouteName === $menu->slug) {
-    $activeClass = 'active';
-    } elseif (isset($menu->submenu)) {
-    if (gettype($menu->slug) === 'array') {
-    foreach ($menu->slug as $slug) {
-    if (str_contains($currentRouteName, $slug) and strpos($currentRouteName, $slug) === 0) {
-    $activeClass = 'active open';
-    }
-    }
-    } else {
-    if (
-    str_contains($currentRouteName, $menu->slug) and
-    strpos($currentRouteName, $menu->slug) === 0
-    ) {
-    $activeClass = 'active open';
-    }
-    }
+    foreach ($menuSlugs as $slug) {
+        if ($currentRouteName === $slug || str_starts_with($currentRouteName, $slug . '.')) {
+            $activeClass = isset($menu->submenu) ? 'active open' : 'active';
+            break;
+        }
     }
     @endphp
 
@@ -68,9 +67,11 @@ $configData = Helper::appClasses();
         <i class="{{ $menu->icon }}"></i>
         @endisset
         <div>{{ isset($menu->name) ? __($menu->name) : '' }}</div>
-        @isset($menu->badge)
-        <div class="badge bg-{{ $menu->badge[0] }} rounded-pill ms-auto">{{ $menu->badge[1] }}</div>
-        @endisset
+        @if (($menu->slug ?? null) === 'admin.inquiries' && ($newInquiriesCount ?? 0) > 0)
+          <div class="badge bg-danger rounded-pill ms-auto" title="{{ $newInquiriesCount }} konsultasi baru menunggu tindak lanjut">{{ $newInquiriesCount }}</div>
+        @elseif (isset($menu->badge))
+          <div class="badge bg-{{ $menu->badge[0] }} rounded-pill ms-auto">{{ $menu->badge[1] }}</div>
+        @endif
       </a>
 
       {{-- submenu --}}

@@ -2,6 +2,14 @@
 
 @section('title', $article->exists ? 'Edit Artikel' : 'Tambah Artikel')
 
+@section('vendor-style')
+@vite(['resources/assets/vendor/libs/quill/typography.scss', 'resources/assets/vendor/libs/quill/katex.scss', 'resources/assets/vendor/libs/quill/editor.scss'])
+@endsection
+
+@section('page-script')
+@vite(['resources/assets/js/admin-quill.js'])
+@endsection
+
 @section('content')
 <div class="card">
   <div class="card-header d-flex justify-content-between align-items-center">
@@ -60,8 +68,11 @@
         </div>
 
         <div class="col-12">
-          <label class="form-label">Isi Konten (HTML)</label>
-          <textarea name="content" rows="14" class="form-control font-monospace">{{ old('content', $article->content) }}</textarea>
+          <label class="form-label">Isi Konten</label>
+          <div data-quill-wrapper data-placeholder="Tulis isi artikel di sini...">
+            <div data-quill-editor style="min-height: 320px;"></div>
+            <textarea name="content" class="d-none" data-quill-input>{{ old('content', $article->content) }}</textarea>
+          </div>
         </div>
 
         <div class="col-md-6">
@@ -69,6 +80,9 @@
           <input type="file" name="featured_image_file" class="form-control" accept="image/*" />
           @if($article->image_url)
             <img src="{{ $article->image_url }}" alt="" class="mt-2 rounded" style="max-height: 120px;" />
+            <button type="submit" form="deleteFeaturedImageForm" class="btn btn-outline-danger btn-sm mt-2">
+              <i class="icon-base ti tabler-trash me-1"></i> Hapus
+            </button>
           @endif
         </div>
         <div class="col-md-6">
@@ -83,6 +97,13 @@
         </div>
       </div>
     </form>
+    @if($article->exists && $article->image_url)
+      <form id="deleteFeaturedImageForm" method="POST" action="{{ route('admin.articles.featured-image.destroy', $article) }}"
+        onsubmit="return confirm('Hapus gambar sampul artikel ini?')">
+        @csrf
+        @method('DELETE')
+      </form>
+    @endif
   </div>
 </div>
 @endsection

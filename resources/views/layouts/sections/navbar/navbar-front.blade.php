@@ -19,15 +19,28 @@
           aria-label="Toggle navigation">
           <i class="icon-base ti tabler-menu-2 icon-lg align-middle text-heading fw-medium"></i>
         </button>
-        <a href="{{ route('home') }}" class="app-brand-link">
+        <a href="{{ route('home') }}" class="app-brand-link align-items-center">
           <span class="app-brand-logo demo">@include('_partials.macros', ['height' => '34'])</span>
-          <span class="app-brand-text demo menu-text fw-bold ms-2 ps-1 text-nowrap">{{ $siteSettings['site_name'] ?? 'UPG KKP' }}</span>
+          @php
+            $siteName = trim($siteSettings['site_name'] ?? 'UPG KKP');
+          @endphp
+          <span class="app-brand-text demo menu-text ms-2 ps-1 text-nowrap d-flex flex-column lh-1">
+            @if(strtoupper($siteName) === 'UPG KKP')
+              <span class="fw-extrabold fs-6">
+                <span class="upg-brand-u">U</span><span class="upg-brand-p">P</span><span class="upg-brand-g">G</span>
+                <span class="upg-brand-kkp fw-bold">KKP</span>
+              </span>
+              <span class="upg-brand-sub d-none d-xl-block mt-1">Kementerian Kelautan &amp; Perikanan</span>
+            @else
+              <span class="fw-bold">{{ $siteName }}</span>
+            @endif
+          </span>
         </a>
       </div>
       <!-- Menu logo wrapper: End -->
 
       <!-- Menu wrapper: Start -->
-      <div class="collapse navbar-collapse landing-nav-menu" id="navbarSupportedContent">
+      <div class="collapse navbar-collapse landing-nav-menu" id="navbarSupportedContent" data-lenis-prevent>
         <button class="navbar-toggler border-0 text-heading position-absolute end-0 top-0 p-2"
           type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
           aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -109,9 +122,9 @@
       <ul class="navbar-nav flex-row align-items-center ms-auto gap-2">
         <li class="nav-item d-none d-md-block">
           <form action="{{ route('search') }}" method="GET" class="d-flex align-items-center">
-            <div class="input-group input-group-sm">
+            <div class="input-group input-group-sm upg-nav-search">
               <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari info/dokumen..." style="max-width: 170px;" />
-              <button class="btn btn-outline-secondary" type="submit" title="Cari">
+              <button class="btn" type="submit" title="Cari">
                 <i class="icon-base ti tabler-search"></i>
               </button>
             </div>
@@ -143,13 +156,13 @@
         </li>
 
         <li>
-          <a href="{{ $golUrl }}" class="btn btn-primary btn-sm px-3" target="_blank" rel="noopener noreferrer">
+          <a href="{{ $golUrl }}" class="btn upg-btn-gol btn-sm rounded-pill px-3" target="_blank" rel="noopener noreferrer">
             <i class="icon-base ti tabler-shield-check me-1"></i>
             <span class="d-none d-sm-inline">Lapor GOL</span>
           </a>
         </li>
         <li>
-          <a href="{{ auth()->check() ? route('admin.dashboard') : route('admin.login') }}" class="btn btn-label-secondary btn-sm" title="Panel Admin">
+          <a href="{{ auth()->check() ? route('admin.dashboard') : route('admin.login') }}" class="btn btn-label-secondary btn-sm rounded-pill" title="Panel Admin">
             <i class="icon-base ti tabler-user-shield"></i>
           </a>
         </li>

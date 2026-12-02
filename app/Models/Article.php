@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ImageThumbnail;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -58,6 +59,11 @@ class Article extends Model
         }
 
         return asset('storage/' . ltrim($this->featured_image, '/'));
+    }
+
+    public function getThumbnailUrlAttribute(): ?string
+    {
+        return ImageThumbnail::url($this->featured_image, 800, 82);
     }
 }
 

@@ -1,8 +1,11 @@
 @php
   use Illuminate\Support\Facades\Vite;
 
-  // Get primary color - first from cookie, then from config
-  $primaryColor = isset($_COOKIE['front-primaryColor']) ? $_COOKIE['front-primaryColor'] : $configData['color'] ?? null;
+  // Get primary color - use cookie only when customizer UI is enabled, otherwise always follow config/custom.php
+  $primaryColor =
+      !empty($configData['displayCustomizer']) && isset($_COOKIE['front-primaryColor'])
+          ? $_COOKIE['front-primaryColor']
+          : $configData['color'] ?? null;
 @endphp
 <!-- laravel style -->
 @vite(['resources/assets/vendor/js/helpers.js'])
@@ -19,6 +22,16 @@
 @if ($configData['hasCustomizer'])
 <script type="module">
   document.addEventListener('DOMContentLoaded', function() {
+    @if (!$configData['displayCustomizer'])
+      // Clear stale saved primaryColor so config/custom.php changes take effect immediately
+      try {
+        const layoutName = document.documentElement.getAttribute('data-template') || 'front-menu-template';
+        localStorage.removeItem(`templateCustomizer-${layoutName}--Color`);
+        localStorage.removeItem(`templateCustomizer-${layoutName}--PrimaryColor`);
+        document.cookie = 'front-primaryColor=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      } catch (e) {}
+    @endif
+
     // Initialize template customizer after DOM is loaded
     if (window.TemplateCustomizer) {
       try {

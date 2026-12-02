@@ -54,15 +54,22 @@
             </td>
             <td class="fw-medium">{{ $faq->question }}</td>
             <td>
-              <span class="badge bg-label-{{ $faq->is_published ? 'success' : 'secondary' }}">
-                {{ $faq->is_published ? 'Terbit' : 'Draft' }}
-              </span>
+              <form action="{{ route('admin.faqs.toggle-publish', $faq) }}" method="POST" class="d-inline">
+                @csrf @method('PATCH')
+                <button type="submit"
+                  class="badge upg-status-toggle bg-label-{{ $faq->is_published ? 'success' : 'secondary' }}"
+                  title="Klik untuk ubah ke {{ $faq->is_published ? 'Draft' : 'Terbit' }}">
+                  {{ $faq->is_published ? '● Terbit' : '○ Draft' }}
+                </button>
+              </form>
             </td>
             <td class="text-end text-nowrap">
-              <a href="{{ route('admin.faqs.edit', $faq) }}" class="btn btn-sm btn-icon btn-label-primary"><i class="icon-base ti tabler-edit"></i></a>
-              <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus item ini?')">
+              <a href="{{ route('admin.faqs.edit', $faq) }}" class="btn btn-sm btn-icon btn-label-primary" title="Edit"><i class="icon-base ti tabler-edit"></i></a>
+              <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" class="d-inline"
+                data-confirm-title="Hapus Item FAQ?"
+                data-confirm-delete="Item &quot;{{ $faq->question }}&quot; akan dihapus permanen.">
                 @csrf @method('DELETE')
-                <button type="submit" class="btn btn-sm btn-icon btn-label-danger"><i class="icon-base ti tabler-trash"></i></button>
+                <button type="submit" class="btn btn-sm btn-icon btn-label-danger" title="Hapus"><i class="icon-base ti tabler-trash"></i></button>
               </form>
             </td>
           </tr>

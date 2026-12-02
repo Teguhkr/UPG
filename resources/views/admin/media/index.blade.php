@@ -44,9 +44,11 @@
               <h6 class="small fw-semibold mb-2 flex-grow-1">{{ $item->title }}</h6>
               <div class="d-flex gap-2">
                 <a href="{{ route('admin.media.edit', $item) }}" class="btn btn-sm btn-label-primary flex-grow-1">Edit</a>
-                <form action="{{ route('admin.media.destroy', $item) }}" method="POST" onsubmit="return confirm('Hapus media ini?')">
+                <form action="{{ route('admin.media.destroy', $item) }}" method="POST"
+                  data-confirm-title="Hapus Media Ini?"
+                  data-confirm-delete="Media &quot;{{ $item->title }}&quot; akan dihapus permanen.">
                   @csrf @method('DELETE')
-                  <button type="submit" class="btn btn-sm btn-label-danger"><i class="icon-base ti tabler-trash"></i></button>
+                  <button type="submit" class="btn btn-sm btn-label-danger" title="Hapus"><i class="icon-base ti tabler-trash"></i></button>
                 </form>
               </div>
             </div>
